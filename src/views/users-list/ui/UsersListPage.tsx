@@ -14,13 +14,16 @@ import { BlockUserIcon } from '@/shared/ui/icons/BlockUserIcon'
 import { DeleteUserIcon } from '@/shared/ui/icons/DeleteUserIcon'
 import { DeleteUserModal } from '@/views/users-list/DeleteUserModal/ui/DeleteUserModal'
 import { ALL_VALUE, getBlockedFilterOptions } from '@/views/users-list/model/constants'
+import { useQuery } from '@apollo/client'
+import { GET_USERS, AdminBlockStatus, AdminUserSortField } from '@/entities/users'
+import type { AdminUser, UsersQueryInput, UsersPage } from '@/entities/users'
 
-type User = {
-  userID: number
-  userName: string
-  profileLink: string
-  dateAdded: string
-}
+// type User = {
+//   userID: number
+//   userName: string
+//   profileLink: string
+//   dateAdded: string
+// }
 
 const mockUsers = [
   {
@@ -134,59 +137,66 @@ const mockUsers = [
   },
 ]
 
+
 export const UsersListPage = () => {
   const { t } = useI18n()
   const blockedFilterOptions = getBlockedFilterOptions(t)
 
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(8)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [blockedFilter, setBlockedFilter] = useState<string | null>(null)
 
-  const [userToDelete, setUserToDelete] = useState<User | null>(null)
+  const blockStatus =
+    blockedFilter === 'blocked'
+      ? AdminBlockStatus.BLOCKED
+      : blockedFilter === 'not_blocked'
+        ? AdminBlockStatus.NOT_BLOCKED
+        : AdminBlockStatus.ALL
+
+  // GraphQL-запрос
+  const { data, loading, error } = useQuery<{ users: UsersPage }, { query: UsersQueryInput }>(
+    GET_USERS,
+    {
+      variables: {
+        query: {
+          page,
+          pageSize,
+          search: searchTerm || undefined,
+          blockStatus,
+          sortBy: AdminUserSortField.DATE_DESC,
+        },
+      },
+      fetchPolicy: 'network-only',
+    }
+  )
+
+  // Данные из ответа
+  const users = data?.users?.items ?? []
+  const totalCount = data?.users?.totalCount ?? 0
+
+
+  const [userToDelete, setUserToDelete] = useState<AdminUser | null>(null)
   const [isDeleteUserModalOpen, setIsDeleteUserModalOpen] = useState(false)
 
   const deleteUserHandler = async () => {
-    console.log('Удален юзер с айди', userToDelete?.userID)
+    console.log('Удален юзер с айди', userToDelete?.id)
     setIsDeleteUserModalOpen(false)
     setUserToDelete(null)
   }
 
-  const [blockedFilter, setBlockedFilter] = useState<string | null>(null)
-
-  const [bannedUsers, setBannedUsers] = useState<Set<number>>(new Set())
-
-  const [searchTerm, setSearchTerm] = useState('')
-
-  const filteredUsers = mockUsers.filter(user => {
-    const matchesSearch = user.userName.toLowerCase().includes(searchTerm.toLowerCase())
-    const isBanned = bannedUsers.has(user.userID)
-    if (blockedFilter === 'blocked') return matchesSearch && isBanned
-    if (blockedFilter === 'not_blocked') return matchesSearch && !isBanned
-    return matchesSearch
-  })
-
-  const toggleBan = (userId: number) => {
-    setBannedUsers(prev => {
-      const newSet = new Set(prev)
-      if (newSet.has(userId)) {
-        newSet.delete(userId)
-      } else {
-        newSet.add(userId)
-      }
-      return newSet
-    })
+  const toggleBanHandler = (userId: string, isBlocked: boolean) => {
+    console.log(`${isBlocked ? 'Unban' : 'Ban'} user:`, userId)
   }
 
-  const currentPageData = filteredUsers.slice((page - 1) * pageSize, page * pageSize)
-  const totalCount = filteredUsers.length
-
-  const usersColumns: Column<User>[] = [
+  const usersColumns: Column<AdminUser>[] = [
     {
-      key: 'userID',
+      key: 'id',
       title: t('usersTable.userId'),
       render: row => (
         <span className={s.userIdCell}>
-          {row.userID}
-          {bannedUsers.has(row.userID) && <BlockUserIcon />}
+          {row.id}
+          {row.isBlocked && <BlockUserIcon />}
         </span>
       ),
     },
@@ -211,7 +221,7 @@ export const UsersListPage = () => {
     {
       key: 'dateAdded',
       title: t('usersTable.dateAdded'),
-      render: row => new Date(row.dateAdded).toLocaleDateString(),
+      render: row => new Date(row.createdAt).toLocaleDateString(),
     },
     {
       key: 'actions',
@@ -229,8 +239,8 @@ export const UsersListPage = () => {
     },
   ]
 
-  const getUserMenuItems = (user: User): PostActionMenuItem[] => {
-    const isBanned = bannedUsers.has(user.userID)
+  const getUserMenuItems = (user: AdminUser): PostActionMenuItem[] => {
+    // const isBanned = bannedUsers.has(user.userID)
 
     return [
       {
@@ -244,10 +254,10 @@ export const UsersListPage = () => {
       },
       {
         key: 'block',
-        label: isBanned
+        label: user.isBlocked
           ? t('usersTableActionsMenu.unblockUser')
           : t('usersTableActionsMenu.blockUser'),
-        onClick: () => toggleBan(user.userID),
+        onClick: () => toggleBanHandler(user.id, user.isBlocked),
         icon: <BlockUserIcon />,
       },
       {
@@ -255,9 +265,25 @@ export const UsersListPage = () => {
         label: t('usersTableActionsMenu.moreInformation'),
         onClick: () => {},
         icon: <HorizontalDots />,
-        disabled: user.userID === 1, // нельзя удалить ID 1
+        disabled: user.id === 1, // нельзя удалить ID 1
       },
     ]
+  }
+
+  // Обработчики изменений фильтров/поиска
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value)
+    setPage(1)
+  }
+
+  const handleBlockedFilterChange = (val: string | null) => {
+    setBlockedFilter(val)
+    setPage(1)
+  }
+
+  const handlePageSizeChange = (newSize: number) => {
+    setPageSize(newSize)
+    setPage(1)
   }
 
   return (
@@ -269,32 +295,35 @@ export const UsersListPage = () => {
             className={s.searchInput}
             width="auto"
             value={searchTerm}
-            onChange={e => {
-              setSearchTerm(e.target.value)
-              setPage(1)
-            }}
+            // onChange={e => {
+            //   setSearchTerm(e.target.value)
+            //   setPage(1)
+            // }}
+            onChange={handleSearchChange}
           />
         </div>
         <BlockedFilter
           value={blockedFilter}
-          onChange={val => {
-            setBlockedFilter(val)
-            setPage(1)
-          }}
+          // onChange={val => {
+          //   setBlockedFilter(val)
+          //   setPage(1)
+          // }}
+          onChange={handleBlockedFilterChange}
           options={blockedFilterOptions}
           allValue={ALL_VALUE}
         />
       </div>
-      <DataTable columns={usersColumns} data={currentPageData} error={null} loading={false} />
+      <DataTable columns={usersColumns} data={users} error={error?.message} loading={loading} />
       <Pagination
         currentPage={page}
         totalCount={totalCount}
         pageSize={pageSize}
         onPageChange={setPage}
-        onPageSizeChange={newSize => {
-          setPageSize(newSize)
-          setPage(1)
-        }}
+        // onPageSizeChange={newSize => {
+        //   setPageSize(newSize)
+        //   setPage(1)
+        // }}
+        onPageSizeChange={handlePageSizeChange}
         pageSizeOptions={[8, 10, 20, 50, 100]}
       />
       {isDeleteUserModalOpen && (
@@ -303,7 +332,7 @@ export const UsersListPage = () => {
           onConfirm={() => deleteUserHandler()}
           onCancel={() => setIsDeleteUserModalOpen(false)}
           isLoading={false}
-          userName={userToDelete?.userName ?? ''}
+          userName={userToDelete?.username ?? ''}
         />
       )}
     </div>

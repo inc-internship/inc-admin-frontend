@@ -7,7 +7,10 @@
     "selectPlaceholder": "Выбор",
     "flagAlt": "флаг {{label}}",
     "showPassword": "Показать пароль",
-    "hidePassword": "Скрыть пароль"
+    "hidePassword": "Скрыть пароль",
+    "yes": "Да",
+    "no": "Нет",
+    "noData": "Нет данных"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — на главную"
@@ -31,7 +34,8 @@
     "userId": "ID пользователя",
     "profileLink": "Ссылка на профиль",
     "userName": "Имя пользователя",
-    "dateAdded": "Дата добавления"
+    "dateAdded": "Дата добавления",
+    "sortByName": "Сортировка по имени"
   },
   "blockedFilter": {
     "notSelected": "Не выбрано",

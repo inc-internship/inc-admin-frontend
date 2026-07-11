@@ -1,6 +1,7 @@
 'use client'
 
 import s from './UsersListPage.module.scss'
+import { FilterArrowIcon } from '@/shared/ui/icons/FilterArrowIcon'
 import { useI18n } from '@/shared/i18n'
 import { Input } from '@/shared/ui/Input'
 import { DataTable } from '@/shared/ui/Table'
@@ -17,6 +18,7 @@ import { ALL_VALUE, getBlockedFilterOptions } from '@/views/users-list/model/con
 import { useQuery } from '@apollo/client'
 import { GET_USERS, AdminBlockStatus, AdminUserSortField } from '@/entities/users'
 import type { AdminUser, UsersQueryInput, UsersPage } from '@/entities/users'
+import {Button} from "@/shared/ui/Button";
 
 
 export const UsersListPage = () => {
@@ -28,6 +30,30 @@ export const UsersListPage = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [blockedFilter, setBlockedFilter] = useState<string | null>(null)
 
+  //состояние для сортировки:
+  const [sortField, setSortField] = useState<'username' | 'createdAt'>('createdAt')
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
+
+  const sortByUsernameHandler = () => {//обработчик клика по стрелкам юзернейма
+    if (sortField === 'username') {
+      setSortDirection(prev => (prev === 'asc' ? 'desc' : 'asc'))
+    } else {
+      setSortField('username')
+      setSortDirection('asc')
+    }
+    setPage(1)
+  }
+
+  const sortByCreatedAtHandler = () => {
+    if (sortField === 'createdAt') {
+      setSortDirection(prev => (prev === 'asc' ? 'desc' : 'asc'))
+    } else {
+      setSortField('createdAt')
+      setSortDirection('desc') // сначала новые (DESC), так логичнее для дат
+    }
+    setPage(1)
+  }
+
   const blockStatus =
     blockedFilter === 'blocked'
       ? AdminBlockStatus.BLOCKED
@@ -35,16 +61,28 @@ export const UsersListPage = () => {
         ? AdminBlockStatus.NOT_BLOCKED
         : AdminBlockStatus.ALL
 
+  const sortBy =//вычисляем сортировку по имени пользователя
+    sortField === 'username'
+      ? sortDirection === 'asc'
+        ? AdminUserSortField.USERNAME_ASC
+        : AdminUserSortField.USERNAME_DESC
+      : sortDirection === 'asc'
+        ? AdminUserSortField.DATE_ASC
+        : AdminUserSortField.DATE_DESC
+
+  // const isGraphQLEnabled = process.env.NEXT_PUBLIC_ENABLE_GRAPHQL !== 'false'//раскомментировать, чтобы отключить запросы
+
   // GraphQL-запрос
   const { data, loading, error } = useQuery<{ users: UsersPage }, { query: UsersQueryInput }>(
     GET_USERS,
     {
+      // skip: !isGraphQLEnabled,//раскомментировать, чтобы убрать запросы
       variables: {
         query: {
           page,
           pageSize,
           search: searchTerm || undefined,
-          sortBy: AdminUserSortField.DATE_DESC,
+          sortBy,
         },
       },
       fetchPolicy: 'network-only',
@@ -54,6 +92,10 @@ export const UsersListPage = () => {
   // Данные из ответа
   const users = data?.users?.items ?? []
   const totalCount = data?.users?.totalCount ?? 0
+
+  //на время разработки,чтобы не слать запросы, потом убрать и раскомментировать строчки сверху
+  // const users = isGraphQLEnabled ? (data?.users?.items ?? []) : []
+  // const totalCount = isGraphQLEnabled ? (data?.users?.totalCount ?? 0) : 0
 
 
   const [userToDelete, setUserToDelete] = useState<AdminUser | null>(null)
@@ -96,11 +138,49 @@ export const UsersListPage = () => {
     },
     {
       key: 'username',
-      title: t('usersTable.userName'),
+      title: (
+        <span className={s.sortableHeader}>
+          {t('usersTable.userName')}
+          <Button
+            iconOnly
+            className={s.sortButton}
+            aria-label={t('usersTable.sortByName')}
+            onClick={sortByUsernameHandler}
+          >
+            <span className={s.sortArrows}>
+              <FilterArrowIcon style={{
+                color: sortField === 'username' && sortDirection === 'asc' ? '#ffffff' : '#4C4C4C',
+              }} />
+              <FilterArrowIcon style={{
+                color: sortField === 'username' && sortDirection === 'desc' ? '#ffffff' : '#4C4C4C',
+              }} />
+            </span>
+          </Button>
+        </span>
+      )
     },
     {
       key: 'createdAt',
-      title: t('usersTable.dateAdded'),
+      title: (
+        <span className={s.sortableHeader}>
+          {t('usersTable.dateAdded')}
+          <Button
+            iconOnly
+            className={s.sortButton}
+            aria-label={t('usersTable.sortByName')}
+            onClick={sortByCreatedAtHandler}
+          >
+            <span className={s.sortArrows}>
+              <FilterArrowIcon style={{
+                color: sortField === 'createdAt' && sortDirection === 'asc' ? '#ffffff' : '#4C4C4C',
+              }} />
+              <FilterArrowIcon style={{
+                color: sortField === 'createdAt' && sortDirection === 'desc' ? '#ffffff' : '#4C4C4C',
+              }} />
+            </span>
+          </Button>
+        </span>
+      ),
       render: row => new Date(row.createdAt).toLocaleDateString(),
     },
     {

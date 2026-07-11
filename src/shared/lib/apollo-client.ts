@@ -1,15 +1,17 @@
-import { ApolloClient, InMemoryCache } from '@apollo/client'
+import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client'
 
-const basicAuth = btoa(
-  `${process.env.NEXT_PUBLIC_GRAPHQL_USER}:${process.env.NEXT_PUBLIC_GRAPHQL_PASS}`
-)
+const httpLink = createHttpLink({
+  uri: 'https://minglo.blog/api/v1/graphql',
+  headers: {
+    Authorization: `Basic ${btoa(
+      `${process.env.NEXT_PUBLIC_GRAPHQL_USER}:${process.env.NEXT_PUBLIC_GRAPHQL_PASS}`
+    )}`,
+  },
+})
 
 const client = new ApolloClient({
-  uri: 'https://minglo.blog/api/v1/graphql',
+  link: httpLink,
   cache: new InMemoryCache(),
-  headers: {
-    Authorization: `Basic ${basicAuth}`
-  }
 })
 
 export default client

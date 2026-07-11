@@ -7,7 +7,10 @@
     "selectPlaceholder": "Select-box",
     "flagAlt": "flag {{label}}",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "yes": "Yes",
+    "no": "No",
+    "noData": "No data"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — go to home"
@@ -31,7 +34,8 @@
     "userId": "user ID",
     "profileLink": "Profile link",
     "userName": "Username",
-    "dateAdded": "Date added"
+    "dateAdded": "Date added",
+    "sortByName": "Sort by name"
   },
   "blockedFilter": {
     "notSelected": "Not selected",

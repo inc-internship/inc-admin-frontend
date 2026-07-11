@@ -32,3 +32,27 @@
     left: 0;
   }
 }
+
+.sortableHeader{
+  display: flex;
+}
+
+.sortButton{
+  height: auto!important;
+  width: auto!important;
+  padding: 0 6px!important;
+}
+
+.sortArrows{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  svg{
+    width: 8px;
+    height: 6px;
+    &:last-child{
+      transform: rotate(180deg);
+    }
+  }
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import type { ReactNode } from 'react'
 import { Table } from '@radix-ui/themes'
 import s from './Table.module.scss'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -9,7 +10,7 @@ import { useI18n } from '@/shared/i18n'
 
 export type Column<T = unknown> = {
   key: string
-  title: string
+  title: ReactNode
   isRowHeader?: boolean
   render?: (row: T) => React.ReactNode
 }

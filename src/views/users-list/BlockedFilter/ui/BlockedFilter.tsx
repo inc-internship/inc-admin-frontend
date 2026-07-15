@@ -24,7 +24,6 @@ export const BlockedFilter = ({ value, onChange, options, allValue }: Props) => 
       options={options}
       value={selectValue}
       onChange={handleChange}
-      placeholder={t('blockedFilter.notSelected')}
     />
   )
 }

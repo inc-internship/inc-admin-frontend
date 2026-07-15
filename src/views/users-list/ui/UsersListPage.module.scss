@@ -56,3 +56,9 @@
     }
   }
 }
+.sortArrow {
+  color: var(--dark-100);
+  &Active {
+    color: var(--light-100);
+  }
+}

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { AppProviders } from '@/app/providers'
 import { AuthInitializer } from '@/app/providers/auth'
 import { SUPPORTED_LOCALES, isLocale } from '@/shared/i18n'
+import { ToastProvider } from '@/app/providers/toast/ui/ToastProvider'
 
 type LangLayoutProps = Readonly<{
   children: ReactNode
@@ -25,6 +26,7 @@ export default async function LangLayout({ children, params }: LangLayoutProps) 
   return (
     <AppProviders initialLocale={lang}>
       <AuthInitializer />
+      <ToastProvider />
       {children}
     </AppProviders>
   )

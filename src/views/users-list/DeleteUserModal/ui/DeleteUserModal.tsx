@@ -30,7 +30,6 @@ export const DeleteUserModal = ({
   userName,
 }: Props) => {
   const { t } = useI18n()
-  if (!open) return null
 
   return (
     <BaseModal open={open} className={s.content} closeOnOverlay={!isLoading}>
@@ -50,10 +49,10 @@ export const DeleteUserModal = ({
             {`${t('userDeleteModal.confirm')} ${userName}?`}
           </ModalDescription>
           <ModalFooter className={s.footer}>
-            <Button variant={'outlined'} onClick={onConfirm} disabled={isLoading}>
+            <Button variant={'primary'} onClick={onConfirm} disabled={isLoading}>
               {t('common.yes')}
             </Button>
-            <Button variant={'primary'} onClick={onCancel} disabled={isLoading}>
+            <Button variant={'outlined'} onClick={onCancel} disabled={isLoading}>
               {t('common.no')}
             </Button>
           </ModalFooter>

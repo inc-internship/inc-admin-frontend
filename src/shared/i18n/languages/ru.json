@@ -35,7 +35,8 @@
     "profileLink": "Ссылка на профиль",
     "userName": "Имя пользователя",
     "dateAdded": "Дата добавления",
-    "sortByName": "Сортировка по имени"
+    "sortByName": "Сортировка по имени",
+    "fetchFailed": "Не удалось получить данные"
   },
   "blockedFilter": {
     "notSelected": "Не выбрано",

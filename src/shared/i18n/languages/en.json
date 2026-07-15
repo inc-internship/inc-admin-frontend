@@ -35,7 +35,8 @@
     "profileLink": "Profile link",
     "userName": "Username",
     "dateAdded": "Date added",
-    "sortByName": "Sort by name"
+    "sortByName": "Sort by name",
+    "fetchFailed": "Fetch failed"
   },
   "blockedFilter": {
     "notSelected": "Not selected",

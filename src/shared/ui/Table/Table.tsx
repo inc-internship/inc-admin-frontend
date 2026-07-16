@@ -7,10 +7,12 @@ import s from './Table.module.scss'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Typography } from '@/shared/ui/Typography'
 import { useI18n } from '@/shared/i18n'
+import clsx from 'clsx'
 
 export type Column<T = unknown> = {
   key: string
   title: ReactNode
+  dataLabel?: string
   isRowHeader?: boolean
   render?: (row: T) => React.ReactNode
 }
@@ -22,6 +24,7 @@ export type DataTableProps<T = unknown> = {
   error?: string | null
   rowKey?: (row: T) => string | number
   emptyMessage?: string
+  className?: string
 }
 
 export const DataTable = <T extends Record<string, unknown>>({
@@ -31,6 +34,7 @@ export const DataTable = <T extends Record<string, unknown>>({
   error,
   rowKey,
   emptyMessage,
+  className,
 }: DataTableProps<T>) => {
   const { t } = useI18n()
 
@@ -42,9 +46,11 @@ export const DataTable = <T extends Record<string, unknown>>({
     )
   const emptyText = emptyMessage ?? t('common.noData')
 
+  const tableClass = clsx(s.table, className)
+
   if (error) {
     return (
-      <Table.Root className={s.table}>
+      <Table.Root className={tableClass}>
         <Table.Header className={s.tableHeader}>
           <Table.Row className={s.tableRow}>
             {columns.map(column => (
@@ -73,7 +79,7 @@ export const DataTable = <T extends Record<string, unknown>>({
   }
 
   return (
-    <Table.Root className={s.table}>
+    <Table.Root className={tableClass}>
       <Table.Header className={s.tableHeader}>
         <Table.Row className={s.tableRow}>
           {columns.map(column => (
@@ -91,11 +97,11 @@ export const DataTable = <T extends Record<string, unknown>>({
                   : String(row[column.key] ?? '')
 
                 return column.isRowHeader ? (
-                  <Table.RowHeaderCell key={column.key} data-label={column.title}>
+                  <Table.RowHeaderCell key={column.key} data-label={column.dataLabel ?? (typeof column.title === 'string' ? column.title : '')}>
                     {cellContent}
                   </Table.RowHeaderCell>
                 ) : (
-                  <Table.Cell key={column.key} data-label={column.title}>
+                  <Table.Cell key={column.key} data-label={column.dataLabel ?? (typeof column.title === 'string' ? column.title : '')}>
                     {cellContent}
                   </Table.Cell>
                 )

@@ -7,7 +7,7 @@ import { Input } from '@/shared/ui/Input'
 import { DataTable } from '@/shared/ui/Table'
 import { Column } from '@/shared/ui/Table/Table'
 import { Pagination } from '@/shared/ui/Pagination/Pagination'
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { BlockedFilter } from '@/views/users-list/BlockedFilter/ui/BlockedFilter'
 import { PostActionMenuItem, PostActionsMenu } from '@/features/post-actions'
 import { HorizontalDots } from '@/features/post-actions/ui/icons/HorizontalDots'
@@ -25,19 +25,16 @@ import { toast } from 'react-toastify'
 
 
 export const UsersListPage = () => {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const blockedFilterOptions = getBlockedFilterOptions(t)
 
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(8)
 
   const [searchInput, setSearchInput] = useState('')
-  const debouncedSearch = useDebounce(searchInput, 400)
-
-  const [searchTerm, setSearchTerm] = useState('')
+  const debouncedSearch = useDebounce(searchInput.trim(), 400)
 
   useEffect(() => {
-    setSearchTerm(debouncedSearch)
     setPage(1)
   }, [debouncedSearch])
 
@@ -67,6 +64,20 @@ export const UsersListPage = () => {
     setPage(1)
   }, [sortField])
 
+  const getSortLabel = useCallback(
+    (field: 'username' | 'createdAt') => {
+      const isActive = sortField === field
+      const dir = sortDirection
+      if (!isActive) {
+        return t(`usersTable.sortBy${field === 'username' ? 'Name' : 'Date'}`)
+      }
+      return t(
+        `usersTable.sortBy${field === 'username' ? 'Name' : 'Date'}${dir === 'asc' ? 'Asc' : 'Desc'}`
+      )
+    },
+    [sortField, sortDirection, t]
+  )
+
   const blockStatus =
     blockedFilter === 'blocked'
       ? AdminBlockStatus.BLOCKED
@@ -91,7 +102,7 @@ export const UsersListPage = () => {
         query: {
           page,
           pageSize,
-          search: searchTerm || undefined,
+          search: debouncedSearch || undefined,
           sortBy,
           blockStatus: blockStatus === AdminBlockStatus.ALL ? undefined : blockStatus,
         },
@@ -100,9 +111,14 @@ export const UsersListPage = () => {
     }
   )
 
+  const prevErrorMessage = useRef<string | null>(null)
+
   useEffect(() => {
-    if (error) {
+    if (error && error.message !== prevErrorMessage.current) {
       toast.error(t('usersTable.fetchFailed'))
+      prevErrorMessage.current = error.message
+    } else if (!error) {
+      prevErrorMessage.current = null
     }
   }, [error, t])
 
@@ -133,7 +149,6 @@ export const UsersListPage = () => {
   }, [])
 
   const getUserMenuItems = useCallback((user: AdminUser): PostActionMenuItem[] => [
-    // const isBanned = bannedUsers.has(user.userID)
     {
       key: 'delete',
       label: t('usersTableActionsMenu.deleteUser'),
@@ -167,7 +182,11 @@ export const UsersListPage = () => {
       render: row => (
         <span className={s.userIdCell}>
           {row.id}
-          {row.isBlocked && <BlockUserIcon />}
+          {row.isBlocked && (
+            <span role="img" aria-label={t('usersTableActionsMenu.blockedUser')}>
+                <BlockUserIcon />
+              </span>
+          )}
         </span>
       ),
     },
@@ -194,7 +213,7 @@ export const UsersListPage = () => {
           <Button
             iconOnly
             className={s.sortButton}
-            aria-label={t('usersTable.sortByName')}
+            aria-label={getSortLabel('username')}
             onClick={sortByUsernameHandler}
           >
             <span className={s.sortArrows}>
@@ -212,7 +231,8 @@ export const UsersListPage = () => {
             </span>
           </Button>
         </span>
-      )
+      ),
+      dataLabel: t('usersTable.userName'),
     },
     {
       key: 'createdAt',
@@ -223,7 +243,7 @@ export const UsersListPage = () => {
           <Button
             iconOnly
             className={s.sortButton}
-            aria-label={t('usersTable.sortByName')}
+            aria-label={getSortLabel('createdAt')}
             onClick={sortByCreatedAtHandler}
           >
             <span className={s.sortArrows}>
@@ -242,7 +262,8 @@ export const UsersListPage = () => {
           </Button>
         </span>
       ),
-      render: row => new Date(row.createdAt).toLocaleDateString(),
+      dataLabel: t('usersTable.dateAdded'),
+      render: row => new Date(row.createdAt).toLocaleDateString(locale === 'ru' ? 'ru-RU' : 'en-US'),
     },
     {
       key: 'actions',
@@ -252,7 +273,7 @@ export const UsersListPage = () => {
           <PostActionsMenu
             items={getUserMenuItems(row)}
             position="absolute"
-            ariaLabel="Действия с пользователем"
+            ariaLabel={t('usersTable.userActions')}
             className={s.myCustomRoot}
           />
         </div>
@@ -289,15 +310,22 @@ export const UsersListPage = () => {
           allValue={ALL_VALUE}
         />
       </div>
-      <DataTable columns={usersColumns} data={users} error={error?.message} loading={loading} />
-      <Pagination
-        currentPage={page}
-        totalCount={totalCount}
-        pageSize={pageSize}
-        onPageChange={setPage}
-        onPageSizeChange={pageSizeChangeHandler}
-        pageSizeOptions={[8, 10, 20, 50, 100]}
-      />
+      <div className={s.tableContainer}>
+        <DataTable
+          className={s.usersTable}
+          columns={usersColumns}
+          data={users} error={error?.message}
+          loading={loading}
+        />
+        <Pagination
+          currentPage={page}
+          totalCount={totalCount}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={pageSizeChangeHandler}
+          pageSizeOptions={[8, 10, 20, 50, 100]}
+        />
+      </div>
       {isDeleteUserModalOpen && (
         <DeleteUserModal
           open={isDeleteUserModalOpen}

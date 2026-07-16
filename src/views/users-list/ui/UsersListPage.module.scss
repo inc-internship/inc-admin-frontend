@@ -1,12 +1,44 @@
+.container {
+  padding-bottom: 48px;
+}
+
 .usersListTop {
   display: flex;
   justify-content: space-between;
   gap: 15px;
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 479px) {
+  .usersListTop [data-has-icons] {
+    max-width: 200px;
+  }
+
+  .usersListTop [data-has-icons] button {
+    padding: 8px 12px !important;
+  }
 }
 
 .inputWrapper {
   max-width: 644px;
   width: 100%;
+}
+
+.usersTable {
+  @media (max-width: 768px) {
+    td:first-child {
+      padding-top: 40px !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .tableContainer {
+    overflow-x: auto;
+  }
 }
 
 .profileLink {
@@ -21,7 +53,12 @@
   .myCustomRoot {
     position: static;
   }
+  @media (max-width: 768px) {
+    right: 12px;
+    top: -210px;
+  }
 }
+
 
 .userIdCell {
   display: inline-block;
@@ -31,6 +68,10 @@
     position: absolute;
     left: 0;
   }
+}
+
+.rt-TableCell {
+  display: none;
 }
 
 .sortableHeader{

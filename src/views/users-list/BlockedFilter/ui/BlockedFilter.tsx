@@ -13,7 +13,7 @@ type Props = {
 export const BlockedFilter = ({ value, onChange, options, allValue }: Props) => {
   const { t } = useI18n()
 
-  const selectValue = value === null ? allValue : value
+  const selectValue = value === null || value === undefined ? allValue : value
 
   const handleChange = (newValue: string) => {
     onChange(newValue === allValue ? null : newValue)

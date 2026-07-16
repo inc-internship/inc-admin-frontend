@@ -46,7 +46,7 @@ export const DeleteUserModal = ({
             </ModalClose>
           </ModalHeader>
           <ModalDescription className={s.description}>
-            {`${t('userDeleteModal.confirm')} ${userName}?`}
+            {t('userDeleteModal.confirm', {userName})}
           </ModalDescription>
           <ModalFooter className={s.footer}>
             <Button variant={'primary'} onClick={onConfirm} disabled={isLoading}>

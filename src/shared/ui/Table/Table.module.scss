@@ -2,6 +2,10 @@
   margin-top: 24px;
   margin-bottom: 36px;
 
+  @media (max-width: 768px){
+    margin-bottom: 15px;
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;

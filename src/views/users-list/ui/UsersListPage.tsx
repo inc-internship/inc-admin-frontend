@@ -1,11 +1,9 @@
 'use client'
 
 import s from './UsersListPage.module.scss'
-import { FilterArrowIcon } from '@/shared/ui/icons/FilterArrowIcon'
 import { useI18n } from '@/shared/i18n'
 import { Input } from '@/shared/ui/Input'
-import { DataTable } from '@/shared/ui/Table'
-import { Column } from '@/shared/ui/Table/Table'
+import { DataTable, type Column } from '@/shared/ui/Table'
 import { Pagination } from '@/shared/ui/Pagination/Pagination'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { BlockedFilter } from '@/views/users-list/BlockedFilter/ui/BlockedFilter'
@@ -18,11 +16,10 @@ import { ALL_VALUE, getBlockedFilterOptions } from '@/views/users-list/model/con
 import { useQuery } from '@apollo/client'
 import { GET_USERS, AdminBlockStatus, AdminUserSortField } from '@/entities/users'
 import type { AdminUser, UsersQueryInput, UsersPage } from '@/entities/users'
-import {Button} from "@/shared/ui/Button";
-import { useDebounce } from '../model/useDebounce'
-import clsx from 'clsx'
+import { useDebounce } from '@/shared/lib/useDebounce'
+import { AdminListLayout, adminListLayoutStyles } from '@/shared/ui/AdminListLayout'
+import { SortableColumnHeader } from '@/shared/ui/SortableColumnHeader'
 import { toast } from 'react-toastify'
-
 
 export const UsersListPage = () => {
   const { t, locale } = useI18n()
@@ -34,17 +31,12 @@ export const UsersListPage = () => {
   const [searchInput, setSearchInput] = useState('')
   const debouncedSearch = useDebounce(searchInput.trim(), 400)
 
-  useEffect(() => {
-    setPage(1)
-  }, [debouncedSearch])
-
   const [blockedFilter, setBlockedFilter] = useState<string | null>(null)
 
-  //состояние для сортировки:
   const [sortField, setSortField] = useState<'username' | 'createdAt'>('createdAt')
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
 
-  const sortByUsernameHandler = useCallback(() => {//обработчик клика по стрелкам юзернейма
+  const sortByUsernameHandler = useCallback(() => {
     if (sortField === 'username') {
       setSortDirection(prev => (prev === 'asc' ? 'desc' : 'asc'))
     } else {
@@ -72,10 +64,10 @@ export const UsersListPage = () => {
         return t(`usersTable.sortBy${field === 'username' ? 'Name' : 'Date'}`)
       }
       return t(
-        `usersTable.sortBy${field === 'username' ? 'Name' : 'Date'}${dir === 'asc' ? 'Asc' : 'Desc'}`
+        `usersTable.sortBy${field === 'username' ? 'Name' : 'Date'}${dir === 'asc' ? 'Asc' : 'Desc'}`,
       )
     },
-    [sortField, sortDirection, t]
+    [sortField, sortDirection, t],
   )
 
   const blockStatus =
@@ -85,7 +77,7 @@ export const UsersListPage = () => {
         ? AdminBlockStatus.NOT_BLOCKED
         : AdminBlockStatus.ALL
 
-  const sortBy =//вычисляем сортировку по имени пользователя
+  const sortBy =
     sortField === 'username'
       ? sortDirection === 'asc'
         ? AdminUserSortField.USERNAME_ASC
@@ -94,7 +86,6 @@ export const UsersListPage = () => {
         ? AdminUserSortField.DATE_ASC
         : AdminUserSortField.DATE_DESC
 
-  // GraphQL-запрос
   const { data, loading, error } = useQuery<{ users: UsersPage }, { query: UsersQueryInput }>(
     GET_USERS,
     {
@@ -108,7 +99,7 @@ export const UsersListPage = () => {
         },
       },
       fetchPolicy: 'network-only',
-    }
+    },
   )
 
   const prevErrorMessage = useRef<string | null>(null)
@@ -122,7 +113,6 @@ export const UsersListPage = () => {
     }
   }, [error, t])
 
-  // Данные из ответа
   const users = data?.users?.items ?? []
   const totalCount = data?.users?.totalCount ?? 0
 
@@ -138,7 +128,7 @@ export const UsersListPage = () => {
       setIsDeleteUserModalOpen(false)
       setUserToDelete(null)
     } catch (error) {
-    // обработка ошибки
+      // обработка ошибки
     } finally {
       setIsDeleting(false)
     }
@@ -148,138 +138,118 @@ export const UsersListPage = () => {
     console.log(`${isBlocked ? 'Unban' : 'Ban'} user:`, userId)
   }, [])
 
-  const getUserMenuItems = useCallback((user: AdminUser): PostActionMenuItem[] => [
-    {
-      key: 'delete',
-      label: t('usersTableActionsMenu.deleteUser'),
-      onClick: () => {
-        setUserToDelete(user)
-        setIsDeleteUserModalOpen(true)
+  const getUserMenuItems = useCallback(
+    (user: AdminUser): PostActionMenuItem[] => [
+      {
+        key: 'delete',
+        label: t('usersTableActionsMenu.deleteUser'),
+        onClick: () => {
+          setUserToDelete(user)
+          setIsDeleteUserModalOpen(true)
+        },
+        icon: <DeleteUserIcon />,
       },
-      icon: <DeleteUserIcon />,
-    },
-    {
-      key: 'block',
-      label: user.isBlocked
-        ? t('usersTableActionsMenu.unblockUser')
-        : t('usersTableActionsMenu.blockUser'),
-      onClick: () => toggleBanHandler(user.id, user.isBlocked),
-      icon: <BlockUserIcon />,
-    },
-    {
-      key: 'more-information',
-      label: t('usersTableActionsMenu.moreInformation'),
-      onClick: () => {},
-      icon: <HorizontalDots />,
-    },
-  ], [t, toggleBanHandler])
+      {
+        key: 'block',
+        label: user.isBlocked
+          ? t('usersTableActionsMenu.unblockUser')
+          : t('usersTableActionsMenu.blockUser'),
+        onClick: () => toggleBanHandler(user.id, user.isBlocked),
+        icon: <BlockUserIcon />,
+      },
+      {
+        key: 'more-information',
+        label: t('usersTableActionsMenu.moreInformation'),
+        onClick: () => {},
+        icon: <HorizontalDots />,
+      },
+    ],
+    [t, toggleBanHandler],
+  )
 
   const usersColumns: Column<AdminUser>[] = useMemo(
     () => [
-    {
-      key: 'id',
-      title: t('usersTable.userId'),
-      render: row => (
-        <span className={s.userIdCell}>
-          {row.id}
-          {row.isBlocked && (
-            <span role="img" aria-label={t('usersTableActionsMenu.blockedUser')}>
+      {
+        key: 'id',
+        title: t('usersTable.userId'),
+        render: row => (
+          <span className={s.userIdCell}>
+            {row.id}
+            {row.isBlocked && (
+              <span role="img" aria-label={t('usersTableActionsMenu.blockedUser')}>
                 <BlockUserIcon />
               </span>
-          )}
-        </span>
-      ),
-    },
-    {
-      key: 'profileLink',
-      title: t('usersTable.profileLink'),
-      render: row => (
-        <a
-          href={row.profileLink}
-          className={s.profileLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {row.profileLink}
-        </a>
-      ),
-    },
-    {
-      key: 'username',
-      title: (
-        <span className={s.sortableHeader}
-              aria-sort={sortField === 'username' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
-          {t('usersTable.userName')}
-          <Button
-            iconOnly
-            className={s.sortButton}
-            aria-label={getSortLabel('username')}
-            onClick={sortByUsernameHandler}
+            )}
+          </span>
+        ),
+      },
+      {
+        key: 'profileLink',
+        title: t('usersTable.profileLink'),
+        render: row => (
+          <a
+            href={row.profileLink}
+            className={s.profileLink}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <span className={s.sortArrows}>
-              <FilterArrowIcon
-                className={clsx(s.sortArrow, {
-                  [s.sortArrowActive]:
-                    sortField === 'username' && sortDirection === 'asc',
-                })}/>
-              <FilterArrowIcon
-                className={clsx(s.sortArrow, {
-                  [s.sortArrowActive]:
-                    sortField === 'username' && sortDirection === 'desc',
-                })}
-              />
-            </span>
-          </Button>
-        </span>
-      ),
-      dataLabel: t('usersTable.userName'),
-    },
-    {
-      key: 'createdAt',
-      title: (
-        <span className={s.sortableHeader}
-              aria-sort={sortField === 'createdAt' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
-          {t('usersTable.dateAdded')}
-          <Button
-            iconOnly
-            className={s.sortButton}
-            aria-label={getSortLabel('createdAt')}
-            onClick={sortByCreatedAtHandler}
-          >
-            <span className={s.sortArrows}>
-              <FilterArrowIcon
-                className={clsx(s.sortArrow, {
-                  [s.sortArrowActive]:
-                    sortField === 'createdAt' && sortDirection === 'asc',
-                })}/>
-              <FilterArrowIcon
-                className={clsx(s.sortArrow, {
-                  [s.sortArrowActive]:
-                    sortField === 'createdAt' && sortDirection === 'desc',
-                })}
-              />
-            </span>
-          </Button>
-        </span>
-      ),
-      dataLabel: t('usersTable.dateAdded'),
-      render: row => new Date(row.createdAt).toLocaleDateString(locale === 'ru' ? 'ru-RU' : 'en-US'),
-    },
-    {
-      key: 'actions',
-      title: '',
-      render: row => (
-        <div className={s.actionsWrapper}>
-          <PostActionsMenu
-            items={getUserMenuItems(row)}
-            position="absolute"
-            ariaLabel={t('usersTable.userActions')}
-            className={s.myCustomRoot}
+            {row.profileLink}
+          </a>
+        ),
+      },
+      {
+        key: 'username',
+        title: (
+          <SortableColumnHeader
+            label={t('usersTable.userName')}
+            ariaLabel={getSortLabel('username')}
+            isActive={sortField === 'username'}
+            direction={sortDirection}
+            onSort={sortByUsernameHandler}
           />
-        </div>
-      ),
-    },
-  ], [t, sortField, sortDirection, sortByUsernameHandler, sortByCreatedAtHandler, getUserMenuItems])
+        ),
+        dataLabel: t('usersTable.userName'),
+      },
+      {
+        key: 'createdAt',
+        title: (
+          <SortableColumnHeader
+            label={t('usersTable.dateAdded')}
+            ariaLabel={getSortLabel('createdAt')}
+            isActive={sortField === 'createdAt'}
+            direction={sortDirection}
+            onSort={sortByCreatedAtHandler}
+          />
+        ),
+        dataLabel: t('usersTable.dateAdded'),
+        render: row => new Date(row.createdAt).toLocaleDateString(locale === 'ru' ? 'ru-RU' : 'en-US'),
+      },
+      {
+        key: 'actions',
+        title: '',
+        render: row => (
+          <div className={s.actionsWrapper}>
+            <PostActionsMenu
+              items={getUserMenuItems(row)}
+              position="absolute"
+              ariaLabel={t('usersTable.userActions')}
+              className={s.myCustomRoot}
+            />
+          </div>
+        ),
+      },
+    ],
+    [
+      t,
+      locale,
+      sortField,
+      sortDirection,
+      sortByUsernameHandler,
+      sortByCreatedAtHandler,
+      getSortLabel,
+      getUserMenuItems,
+    ],
+  )
 
   const blockedFilterChangeHandler = (val: string | null) => {
     setBlockedFilter(val)
@@ -292,40 +262,45 @@ export const UsersListPage = () => {
   }
 
   return (
-    <div className={s.container}>
-      <div className={s.usersListTop}>
-        <div className={s.inputWrapper}>
-          <Input
-            type="search"
-            className={s.searchInput}
-            width="auto"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
+    <AdminListLayout
+      toolbar={
+        <>
+          <div className={adminListLayoutStyles.inputWrapper}>
+            <Input
+              type="search"
+              className={s.searchInput}
+              width="auto"
+              value={searchInput}
+              onChange={e => {
+                setSearchInput(e.target.value)
+                setPage(1)
+              }}
+            />
+          </div>
+          <BlockedFilter
+            value={blockedFilter}
+            onChange={blockedFilterChangeHandler}
+            options={blockedFilterOptions}
+            allValue={ALL_VALUE}
           />
-        </div>
-        <BlockedFilter
-          value={blockedFilter}
-          onChange={blockedFilterChangeHandler}
-          options={blockedFilterOptions}
-          allValue={ALL_VALUE}
-        />
-      </div>
-      <div className={s.tableContainer}>
-        <DataTable
-          className={s.usersTable}
-          columns={usersColumns}
-          data={users} error={error?.message}
-          loading={loading}
-        />
-        <Pagination
-          currentPage={page}
-          totalCount={totalCount}
-          pageSize={pageSize}
-          onPageChange={setPage}
-          onPageSizeChange={pageSizeChangeHandler}
-          pageSizeOptions={[8, 10, 20, 50, 100]}
-        />
-      </div>
+        </>
+      }
+    >
+      <DataTable
+        className={s.usersTable}
+        columns={usersColumns}
+        data={users}
+        error={error?.message}
+        loading={loading}
+      />
+      <Pagination
+        currentPage={page}
+        totalCount={totalCount}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={pageSizeChangeHandler}
+        pageSizeOptions={[8, 10, 20, 50, 100]}
+      />
       {isDeleteUserModalOpen && (
         <DeleteUserModal
           open={isDeleteUserModalOpen}
@@ -335,6 +310,6 @@ export const UsersListPage = () => {
           userName={userToDelete?.username ?? ''}
         />
       )}
-    </div>
+    </AdminListLayout>
   )
 }

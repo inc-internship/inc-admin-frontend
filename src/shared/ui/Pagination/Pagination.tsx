@@ -171,7 +171,7 @@ export const Pagination = ({
       </div>
       {onPageSizeChange && (
         <div className={s.pageSizeSelector}>
-          <span>{t('usersTable.pagination.show')}</span>
+          <span>{t('common.pagination.show')}</span>
           <Select
             options={sizeOptions}
             value={selectedSize}
@@ -180,7 +180,7 @@ export const Pagination = ({
             disabled={disabled}
             className={s.paginationSelect}
           />
-          <span>{t('usersTable.pagination.onPage')}</span>
+          <span>{t('common.pagination.onPage')}</span>
         </div>
       )}
     </nav>

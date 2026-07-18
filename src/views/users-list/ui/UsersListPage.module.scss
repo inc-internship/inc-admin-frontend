@@ -1,43 +1,8 @@
-.container {
-  padding-bottom: 48px;
-}
-
-.usersListTop {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: flex-end;
-  }
-}
-
-@media (max-width: 479px) {
-  .usersListTop [data-has-icons] {
-    max-width: 200px;
-  }
-
-  .usersListTop [data-has-icons] button {
-    padding: 8px 12px !important;
-  }
-}
-
-.inputWrapper {
-  max-width: 644px;
-  width: 100%;
-}
-
 .usersTable {
   @media (max-width: 768px) {
     td:first-child {
       padding-top: 40px !important;
     }
-  }
-}
-
-@media (max-width: 768px) {
-  .tableContainer {
-    overflow-x: auto;
   }
 }
 
@@ -59,7 +24,6 @@
   }
 }
 
-
 .userIdCell {
   display: inline-block;
   padding-left: 36px;
@@ -72,34 +36,4 @@
 
 .rt-TableCell {
   display: none;
-}
-
-.sortableHeader{
-  display: flex;
-}
-
-.sortButton{
-  height: auto!important;
-  width: auto!important;
-  padding: 0 6px!important;
-}
-
-.sortArrows{
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  svg{
-    width: 8px;
-    height: 6px;
-    &:last-child{
-      transform: rotate(180deg);
-    }
-  }
-}
-.sortArrow {
-  color: var(--dark-100);
-  &Active {
-    color: var(--light-100);
-  }
 }

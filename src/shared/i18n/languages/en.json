@@ -7,7 +7,10 @@
     "selectPlaceholder": "Select-box",
     "flagAlt": "flag {{label}}",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "yes": "Yes",
+    "no": "No",
+    "noData": "No data"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — go to home"
@@ -26,5 +29,39 @@
     "emailPlaceholder": "Epam@epam.com",
     "password": "Password",
     "submit": "Sign In"
+  },
+  "usersTable": {
+    "userId": "user ID",
+    "profileLink": "Profile link",
+    "userName": "Username",
+    "userActions": "User Actions",
+    "dateAdded": "Date added",
+    "sortByName": "Sort by name",
+    "fetchFailed": "Fetch failed",
+    "sortByNameAsc": "Sort by name (ascending)",
+    "sortByNameDesc": "Sort by name (descending)",
+    "sortByDate": "Sort by date",
+    "sortByDateAsc": "Sort by date (ascending)",
+    "sortByDateDesc": "Sort by date (descending)",
+    "pagination": {
+      "show": "Show",
+      "onPage": "on page"
+    }
+  },
+  "blockedFilter": {
+    "notSelected": "Not selected",
+    "blocked": "Blocked",
+    "notBlocked": "Not Blocked",
+    "all": "All"
+  },
+  "usersTableActionsMenu": {
+    "deleteUser": "Delete user",
+    "blockUser": "Ban in system",
+    "unblockUser": "Unban in system",
+    "moreInformation": "More information"
+  },
+  "userDeleteModal": {
+    "title": "Delete user",
+    "confirm": "Are you sure you want to delete user {{userName}}?"
   }
 }

@@ -9,8 +9,6 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     icon: 'personOutline',
     activeIcon: 'person',
   },
-  // Pages below are not built yet — shown but disabled so they don't 404.
-  // Drop `disabled` (and add the matching page) once each screen exists.
   {
     id: 'statistics',
     labelKey: 'sidebar.statistics',
@@ -25,7 +23,6 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     href: ROUTES.payments,
     icon: 'creditCardOutline',
     activeIcon: 'creditCard',
-    disabled: true,
   },
   {
     id: 'posts',

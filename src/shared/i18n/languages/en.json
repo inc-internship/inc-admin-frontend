@@ -10,7 +10,11 @@
     "hidePassword": "Hide password",
     "yes": "Yes",
     "no": "No",
-    "noData": "No data"
+    "noData": "No data",
+    "pagination": {
+      "show": "Show",
+      "onPage": "on page"
+    }
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — go to home"
@@ -42,11 +46,27 @@
     "sortByNameDesc": "Sort by name (descending)",
     "sortByDate": "Sort by date",
     "sortByDateAsc": "Sort by date (ascending)",
+    "sortByDateDesc": "Sort by date (descending)"
+  },
+  "paymentsTable": {
+    "fullName": "Full Name",
+    "dateAdded": "Date added",
+    "amount": "Amount, $",
+    "subscription": "Subscription",
+    "paymentMethod": "Payment Method",
+    "fetchFailed": "Failed to load payments",
+    "sortByName": "Sort by name",
+    "sortByNameAsc": "Sort by name (ascending)",
+    "sortByNameDesc": "Sort by name (descending)",
+    "sortByDate": "Sort by date",
+    "sortByDateAsc": "Sort by date (ascending)",
     "sortByDateDesc": "Sort by date (descending)",
-    "pagination": {
-      "show": "Show",
-      "onPage": "on page"
-    }
+    "sortByAmount": "Sort by amount",
+    "sortByAmountAsc": "Sort by amount (ascending)",
+    "sortByAmountDesc": "Sort by amount (descending)",
+    "sortByPaymentMethod": "Sort by payment method",
+    "sortByPaymentMethodAsc": "Sort by payment method (ascending)",
+    "sortByPaymentMethodDesc": "Sort by payment method (descending)"
   },
   "blockedFilter": {
     "notSelected": "Not selected",

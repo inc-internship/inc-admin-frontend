@@ -10,7 +10,11 @@
     "hidePassword": "Скрыть пароль",
     "yes": "Да",
     "no": "Нет",
-    "noData": "Нет данных"
+    "noData": "Нет данных",
+    "pagination": {
+      "show": "Показать",
+      "onPage": "на странице"
+    }
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — на главную"
@@ -42,11 +46,27 @@
     "sortByNameDesc": "Сортировать по имени (по убыванию)",
     "sortByDate": "Сортировать по дате",
     "sortByDateAsc": "Сортировать по дате (по возрастанию)",
+    "sortByDateDesc": "Сортировать по дате (по убыванию)"
+  },
+  "paymentsTable": {
+    "fullName": "Имя",
+    "dateAdded": "Дата добавления",
+    "amount": "Сумма, $",
+    "subscription": "Подписка",
+    "paymentMethod": "Способ оплаты",
+    "fetchFailed": "Не удалось загрузить платежи",
+    "sortByName": "Сортировка по имени",
+    "sortByNameAsc": "Сортировать по имени (по возрастанию)",
+    "sortByNameDesc": "Сортировать по имени (по убыванию)",
+    "sortByDate": "Сортировать по дате",
+    "sortByDateAsc": "Сортировать по дате (по возрастанию)",
     "sortByDateDesc": "Сортировать по дате (по убыванию)",
-    "pagination": {
-      "show": "Показать",
-      "onPage": "на странице"
-    }
+    "sortByAmount": "Сортировать по сумме",
+    "sortByAmountAsc": "Сортировать по сумме (по возрастанию)",
+    "sortByAmountDesc": "Сортировать по сумме (по убыванию)",
+    "sortByPaymentMethod": "Сортировать по способу оплаты",
+    "sortByPaymentMethodAsc": "Сортировать по способу оплаты (по возрастанию)",
+    "sortByPaymentMethodDesc": "Сортировать по способу оплаты (по убыванию)"
   },
   "blockedFilter": {
     "notSelected": "Не выбрано",

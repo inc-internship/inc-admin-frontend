@@ -57,11 +57,31 @@
   "usersTableActionsMenu": {
     "deleteUser": "Удалить пользователя",
     "blockUser": "Забанить в системе",
-    "unblockUser": "Разбанить в системе",
-    "moreInformation": "Больше информации"
+    "unblockUser": "Разбанить пользователя",
+    "moreInformation": "Больше информации",
+    "blockedUser": "Заблокированный пользователь"
   },
   "userDeleteModal": {
     "title": "Удалить пользователя",
-    "confirm": "Вы уверены, что хотите удалить пользователя {{userName}}?"
+    "confirm": "Вы уверены, что хотите удалить пользователя {{userName}}?",
+    "failed": "Не удалось удалить пользователя"
+  },
+  "userBanModal": {
+    "title": "Забанить пользователя",
+    "confirm": "Вы уверены, что хотите забанить пользователя {{userName}}?",
+    "reasonLabel": "Причина бана",
+    "reasonPlaceholder": "Выберите причину",
+    "customReasonLabel": "Своя причина",
+    "failed": "Не удалось забанить пользователя",
+    "reasons": {
+      "badBehavior": "Плохое поведение",
+      "advertisingPlacement": "Размещение рекламы",
+      "anotherReason": "Другая причина"
+    }
+  },
+  "userUnbanModal": {
+    "title": "Разбанить пользователя",
+    "confirm": "Вы уверены, что хотите разбанить пользователя {{userName}}?",
+    "failed": "Не удалось разбанить пользователя"
   }
 }

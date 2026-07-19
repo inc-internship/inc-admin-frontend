@@ -11,6 +11,12 @@ export enum AdminUserSortField {
   USERNAME_DESC = 'USERNAME_DESC',
 }
 
+export enum AdminBanReason {
+  BAD_BEHAVIOR = 'BAD_BEHAVIOR',
+  ADVERTISING_PLACEMENT = 'ADVERTISING_PLACEMENT',
+  ANOTHER_REASON = 'ANOTHER_REASON',
+}
+
 export type AdminUser = {
   id: string
   username: string
@@ -32,4 +38,10 @@ export type UsersQueryInput = {
   pageSize: number
   search?: string | null
   sortBy: AdminUserSortField
+}
+
+export type BlockUserInput = {
+  publicId: string
+  reason: AdminBanReason
+  customReason?: string | null
 }

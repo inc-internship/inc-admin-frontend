@@ -2,6 +2,7 @@
 
 import { ConfirmActionModal } from '@/shared/ui/ConfirmActionModal'
 import { useI18n } from '@/shared/i18n'
+import s from "./DeleteUserModal.module.scss"
 
 type Props = {
   open: boolean
@@ -29,6 +30,8 @@ export const DeleteUserModal = ({
       onConfirm={onConfirm}
       onCancel={onCancel}
       actionsOrder="confirm-first"
+      className={s.modal}
+      footerClassName={s.footer}
     />
   )
 }

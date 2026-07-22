@@ -64,8 +64,6 @@ export const PostActionsMenu = ({
     if (!isOpen) return
 
     updateMenuPosition()
-    const rafId = window.requestAnimationFrame(() => updateMenuPosition())
-    return () => window.cancelAnimationFrame(rafId)
   }, [isOpen, items.length])
 
   useEffect(() => {

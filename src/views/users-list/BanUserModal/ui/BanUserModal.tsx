@@ -29,6 +29,16 @@ export const BanUserModal = ({
 
   const [reason, setReason] = useState<string | null>(null)
   const [customReason, setCustomReason] = useState('')
+  const [wasOpen, setWasOpen] = useState(open)
+
+  // Reset form when the modal is opened again (incl. same mount with open toggled).
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) {
+      setReason(null)
+      setCustomReason('')
+    }
+  }
 
   const isAnotherReason = reason === AdminBanReason.ANOTHER_REASON
   const trimmedCustomReason = customReason.trim()
@@ -43,6 +53,12 @@ export const BanUserModal = ({
     })
   }
 
+  const cancelHandler = () => {
+    setReason(null)
+    setCustomReason('')
+    onCancel()
+  }
+
   return (
     <ConfirmActionModal
       open={open}
@@ -50,7 +66,7 @@ export const BanUserModal = ({
       title={t('userBanModal.title')}
       description={t('userBanModal.confirm', { userName })}
       onConfirm={confirmHandler}
-      onCancel={onCancel}
+      onCancel={cancelHandler}
       actionsOrder="cancel-first"
       confirmDisabled={!canConfirm}
       className={s.modal}
@@ -67,7 +83,7 @@ export const BanUserModal = ({
       />
       {isAnotherReason && (
         <TextArea
-          label={t('')}
+          label={t('Ban reason')}
           value={customReason}
           onChange={e => setCustomReason(e.target.value)}
           disabled={isLoading}

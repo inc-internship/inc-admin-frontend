@@ -83,7 +83,7 @@ export const BanUserModal = ({
       />
       {isAnotherReason && (
         <TextArea
-          label={t('Ban reason')}
+          label={t('userBanModal.reasonLabel')}
           value={customReason}
           onChange={e => setCustomReason(e.target.value)}
           disabled={isLoading}

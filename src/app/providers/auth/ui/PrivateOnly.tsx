@@ -19,15 +19,15 @@ export const PrivateOnly = ({ children }: PrivateOnlyProps) => {
   const { locale } = useI18n()
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
 
-  // useEffect(() => {
-  //   if (!isAuthenticated) {
-  //     router.replace(getLocalizedRoute(locale, ROUTES.login))
-  //   }
-  // }, [isAuthenticated, locale, router])
-  //
-  // if (!isAuthenticated) {
-  //   return <PageSpinner />
-  // }
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace(getLocalizedRoute(locale, ROUTES.login))
+    }
+  }, [isAuthenticated, locale, router])
+
+  if (!isAuthenticated) {
+    return <PageSpinner />
+  }
 
   return children
 }

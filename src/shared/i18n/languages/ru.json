@@ -63,5 +63,13 @@
   "userDeleteModal": {
     "title": "Удалить пользователя",
     "confirm": "Вы уверены, что хотите удалить пользователя {{userName}}?"
+  },
+  "validation": {
+    "email": {
+      "format": "Email должен соответствовать формату example@example.com"
+    },
+    "password": {
+      "required": "Поле пароля обязательно"
+    }
   }
 }

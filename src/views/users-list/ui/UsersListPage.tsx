@@ -15,13 +15,22 @@ import { BlockUserIcon } from '@/shared/ui/icons/BlockUserIcon'
 import { DeleteUserIcon } from '@/shared/ui/icons/DeleteUserIcon'
 import { DeleteUserModal } from '@/views/users-list/DeleteUserModal/ui/DeleteUserModal'
 import { ALL_VALUE, getBlockedFilterOptions } from '@/views/users-list/model/constants'
-import { useQuery } from '@apollo/client'
-import { GET_USERS, AdminBlockStatus, AdminUserSortField } from '@/entities/users'
-import type { AdminUser, UsersQueryInput, UsersPage } from '@/entities/users'
-import {Button} from "@/shared/ui/Button";
+import { useQuery, useMutation } from '@apollo/client'
+import {
+  GET_USERS,
+  BLOCK_USER,
+  UNBLOCK_USER,
+  DELETE_USER,
+  AdminBlockStatus,
+  AdminUserSortField,
+} from '@/entities/users'
+import type { AdminUser, UsersQueryInput, UsersPage, AdminBanReason } from '@/entities/users'
+import { Button } from '@/shared/ui/Button'
 import { useDebounce } from '../model/useDebounce'
 import clsx from 'clsx'
 import { toast } from 'react-toastify'
+import { BanUserModal } from '@/views/users-list/BanUserModal'
+import { UnbanUserModal } from '@/views/users-list/UnbanUserModal'
 
 
 export const UsersListPage = () => {
@@ -33,10 +42,6 @@ export const UsersListPage = () => {
 
   const [searchInput, setSearchInput] = useState('')
   const debouncedSearch = useDebounce(searchInput.trim(), 400)
-
-  useEffect(() => {
-    setPage(1)
-  }, [debouncedSearch])
 
   const [blockedFilter, setBlockedFilter] = useState<string | null>(null)
 
@@ -95,21 +100,25 @@ export const UsersListPage = () => {
         : AdminUserSortField.DATE_DESC
 
   // GraphQL-запрос
-  const { data, loading, error } = useQuery<{ users: UsersPage }, { query: UsersQueryInput }>(
-    GET_USERS,
-    {
-      variables: {
-        query: {
-          page,
-          pageSize,
-          search: debouncedSearch || undefined,
-          sortBy,
-          blockStatus: blockStatus === AdminBlockStatus.ALL ? undefined : blockStatus,
-        },
+  const { data, loading, error, refetch } = useQuery<
+    { users: UsersPage },
+    { query: UsersQueryInput }
+  >(GET_USERS, {
+    variables: {
+      query: {
+        page,
+        pageSize,
+        search: debouncedSearch || undefined,
+        sortBy,
+        blockStatus: blockStatus === AdminBlockStatus.ALL ? undefined : blockStatus,
       },
-      fetchPolicy: 'network-only',
-    }
-  )
+    },
+    fetchPolicy: 'network-only',
+  })
+
+  const [blockUserMutation, { loading: isBlocking }] = useMutation(BLOCK_USER)
+  const [unblockUserMutation, { loading: isUnblocking }] = useMutation(UNBLOCK_USER)
+  const [deleteUserMutation, { loading: isDeleting }] = useMutation(DELETE_USER)
 
   const prevErrorMessage = useRef<string | null>(null)
 
@@ -128,51 +137,113 @@ export const UsersListPage = () => {
 
   const [userToDelete, setUserToDelete] = useState<AdminUser | null>(null)
   const [isDeleteUserModalOpen, setIsDeleteUserModalOpen] = useState(false)
-  const [isDeleting, setIsDeleting] = useState(false)
+  const [userToBan, setUserToBan] = useState<AdminUser | null>(null)
+  const [isBanUserModalOpen, setIsBanUserModalOpen] = useState(false)
+  const [userToUnban, setUserToUnban] = useState<AdminUser | null>(null)
+  const [isUnbanUserModalOpen, setIsUnbanUserModalOpen] = useState(false)
+
+  const closeDeleteModal = () => {
+    setIsDeleteUserModalOpen(false)
+    setUserToDelete(null)
+  }
+
+  const closeBanModal = () => {
+    setIsBanUserModalOpen(false)
+    setUserToBan(null)
+  }
+
+  const closeUnbanModal = () => {
+    setIsUnbanUserModalOpen(false)
+    setUserToUnban(null)
+  }
 
   const deleteUserHandler = async () => {
-    setIsDeleting(true)
+    if (!userToDelete) return
 
     try {
-      console.log('Удален юзер с айди', userToDelete?.id)
-      setIsDeleteUserModalOpen(false)
-      setUserToDelete(null)
-    } catch (error) {
-    // обработка ошибки
-    } finally {
-      setIsDeleting(false)
+      await deleteUserMutation({
+        variables: { publicId: userToDelete.id },
+      })
+      closeDeleteModal()
+      await refetch()
+    } catch {
+      toast.error(t('userDeleteModal.failed'))
     }
   }
 
-  const toggleBanHandler = useCallback((userId: string, isBlocked: boolean) => {
-    console.log(`${isBlocked ? 'Unban' : 'Ban'} user:`, userId)
-  }, [])
+  const banUserHandler = async (payload: {
+    reason: AdminBanReason
+    customReason?: string
+  }) => {
+    if (!userToBan) return
 
-  const getUserMenuItems = useCallback((user: AdminUser): PostActionMenuItem[] => [
-    {
-      key: 'delete',
-      label: t('usersTableActionsMenu.deleteUser'),
-      onClick: () => {
-        setUserToDelete(user)
-        setIsDeleteUserModalOpen(true)
+    try {
+      await blockUserMutation({
+        variables: {
+          input: {
+            publicId: userToBan.id,
+            reason: payload.reason,
+            customReason: payload.customReason,
+          },
+        },
+      })
+      closeBanModal()
+      await refetch()
+    } catch {
+      toast.error(t('userBanModal.failed'))
+    }
+  }
+
+  const unbanUserHandler = async () => {
+    if (!userToUnban) return
+
+    try {
+      await unblockUserMutation({
+        variables: { publicId: userToUnban.id },
+      })
+      closeUnbanModal()
+      await refetch()
+    } catch {
+      toast.error(t('userUnbanModal.failed'))
+    }
+  }
+
+  const getUserMenuItems = useCallback(
+    (user: AdminUser): PostActionMenuItem[] => [
+      {
+        key: 'delete',
+        label: t('usersTableActionsMenu.deleteUser'),
+        onClick: () => {
+          setUserToDelete(user)
+          setIsDeleteUserModalOpen(true)
+        },
+        icon: <DeleteUserIcon />,
       },
-      icon: <DeleteUserIcon />,
-    },
-    {
-      key: 'block',
-      label: user.isBlocked
-        ? t('usersTableActionsMenu.unblockUser')
-        : t('usersTableActionsMenu.blockUser'),
-      onClick: () => toggleBanHandler(user.id, user.isBlocked),
-      icon: <BlockUserIcon />,
-    },
-    {
-      key: 'more-information',
-      label: t('usersTableActionsMenu.moreInformation'),
-      onClick: () => {},
-      icon: <HorizontalDots />,
-    },
-  ], [t, toggleBanHandler])
+      {
+        key: 'block',
+        label: user.isBlocked
+          ? t('usersTableActionsMenu.unblockUser')
+          : t('usersTableActionsMenu.blockUser'),
+        onClick: () => {
+          if (user.isBlocked) {
+            setUserToUnban(user)
+            setIsUnbanUserModalOpen(true)
+          } else {
+            setUserToBan(user)
+            setIsBanUserModalOpen(true)
+          }
+        },
+        icon: <BlockUserIcon />,
+      },
+      {
+        key: 'more-information',
+        label: t('usersTableActionsMenu.moreInformation'),
+        onClick: () => {},
+        icon: <HorizontalDots />,
+      },
+    ],
+    [t],
+  )
 
   const usersColumns: Column<AdminUser>[] = useMemo(
     () => [
@@ -300,7 +371,10 @@ export const UsersListPage = () => {
             className={s.searchInput}
             width="auto"
             value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
+            onChange={e => {
+              setSearchInput(e.target.value)
+              setPage(1)
+            }}
           />
         </div>
         <BlockedFilter
@@ -314,7 +388,8 @@ export const UsersListPage = () => {
         <DataTable
           className={s.usersTable}
           columns={usersColumns}
-          data={users} error={error?.message}
+          data={users}
+          error={error?.message}
           loading={loading}
         />
         <Pagination
@@ -329,10 +404,29 @@ export const UsersListPage = () => {
       {isDeleteUserModalOpen && (
         <DeleteUserModal
           open={isDeleteUserModalOpen}
-          onConfirm={() => deleteUserHandler()}
-          onCancel={() => setIsDeleteUserModalOpen(false)}
+          onConfirm={deleteUserHandler}
+          onCancel={closeDeleteModal}
           isLoading={isDeleting}
           userName={userToDelete?.username ?? ''}
+        />
+      )}
+      {isBanUserModalOpen && userToBan && (
+        <BanUserModal
+          key={userToBan.id}
+          open={isBanUserModalOpen}
+          onConfirm={banUserHandler}
+          onCancel={closeBanModal}
+          isLoading={isBlocking}
+          userName={userToBan.username}
+        />
+      )}
+      {isUnbanUserModalOpen && userToUnban && (
+        <UnbanUserModal
+          open={isUnbanUserModalOpen}
+          onConfirm={unbanUserHandler}
+          onCancel={closeUnbanModal}
+          isLoading={isUnblocking}
+          userName={userToUnban.username}
         />
       )}
     </div>

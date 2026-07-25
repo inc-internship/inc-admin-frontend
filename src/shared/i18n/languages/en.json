@@ -66,6 +66,14 @@
     "confirm": "Are you sure you want to delete user {{userName}}?",
     "failed": "Failed to delete user"
   },
+  "validation": {
+    "email": {
+      "format": "The email must match the format example@example.com"
+    },
+    "password": {
+      "required": "Password field is required"
+    }
+  },
   "userBanModal": {
     "title": "Ban user",
     "confirm": "Are you sure to ban this user, {{userName}}?",

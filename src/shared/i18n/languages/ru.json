@@ -57,14 +57,21 @@
   "usersTableActionsMenu": {
     "deleteUser": "Удалить пользователя",
     "blockUser": "Забанить в системе",
-    "unblockUser": "Разбанить пользователя",
-    "moreInformation": "Больше информации",
-    "blockedUser": "Заблокированный пользователь"
+    "unblockUser": "Разбанить в системе",
+    "moreInformation": "Больше информации"
   },
   "userDeleteModal": {
     "title": "Удалить пользователя",
     "confirm": "Вы уверены, что хотите удалить пользователя {{userName}}?",
     "failed": "Не удалось удалить пользователя"
+  },
+  "validation": {
+    "email": {
+      "format": "Email должен соответствовать формату example@example.com"
+    },
+    "password": {
+      "required": "Поле пароля обязательно"
+    }
   },
   "userBanModal": {
     "title": "Забанить пользователя",

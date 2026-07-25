@@ -11,6 +11,10 @@
   top: auto;
 }
 
+.rootOpen {
+  z-index: 30;
+}
+
 .trigger.trigger {
   width: 24px;
   height: 24px;
@@ -30,12 +34,11 @@
   --menu-icon-slot: 24px;
   --menu-column-gap: 10px;
 
-  position: absolute;
-  top: calc(100% - 16px);
-  right: 24px;
+  /* Portaled to body — escapes table overflow */
+  position: fixed;
   width: max-content;
   max-width: min(220px, calc(100vw - 32px));
-  z-index: 20;
+  z-index: 1000;
   padding: 6px 0;
   border: 1px solid var(--dark-100);
   border-radius: 2px;

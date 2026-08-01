@@ -1,13 +1,6 @@
 export {
-  profileApi,
-  useGetProfileQuery,
-  useUploadAvatarMediaMutation,
-  useDeleteAvatarMutation,
-  useUpdateProfileMutation,
+  GET_PROFILE
 } from './api/profile.api'
 export type {
-  Profile,
-  ProfileAvatar,
-  ProfileImage,
-  UpdateProfileRequest,
+  Profile
 } from './model/profile.types'

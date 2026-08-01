@@ -1,0 +1,1 @@
+export { ProfileUploadedPhotos } from './ui/ProfileUploadedPhotos'

@@ -36,6 +36,12 @@
   }
 }
 
+@mixin vp-375 {
+  @include down(variables.$vp-375) {
+    @content;
+  }
+}
+
 @mixin retina($dpi: 192dpi, $dppx: 2dppx) {
   @media (min-resolution: $dpi), (min-resolution: $dppx) {
     @content;

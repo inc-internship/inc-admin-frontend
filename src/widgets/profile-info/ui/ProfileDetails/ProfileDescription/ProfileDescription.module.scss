@@ -1,3 +1,14 @@
-.description {
+.container {
+  display: flex;
+  gap: 75px;
+}
+
+.title {
+  color: var(--light-900);
+  margin: 0;
+}
+
+.userId,
+.creationDate {
   margin: 0;
 }

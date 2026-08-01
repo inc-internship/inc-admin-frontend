@@ -28,7 +28,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "node_modules/.pnpm/storybook@10.4.6_@testing-l_04af0e454c126afb7574c79e11a0cbe0/node_modules/storybook/dist/manager/runtime.js"
   ],
   "exclude": ["node_modules"]
 }

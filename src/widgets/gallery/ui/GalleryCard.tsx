@@ -10,16 +10,18 @@ import s from './Gallery.module.scss'
 type Props = {
   post: Post
   noImageLabel: string
-  onClick: (post: Post) => void
+  onClick?: (post: Post) => void
 }
 
 export const GalleryCard = ({ post, noImageLabel, onClick }: Props) => {
   const image = post.images[0]
   const [imageLoadFailed, setImageLoadFailed] = useState(false)
 
+  const handleClick = onClick ? () => onClick(post) : undefined
+
   if (!image || imageLoadFailed) {
     return (
-      <div onClick={() => onClick(post)} className={s.card}>
+      <div onClick={handleClick} className={s.card}>
         <div className={s.imageFallback} aria-label={noImageLabel}>
           <ImageOutlineIcon />
           <Typography variant="text-s" className={s.imageFallbackText}>
@@ -31,7 +33,7 @@ export const GalleryCard = ({ post, noImageLabel, onClick }: Props) => {
   }
 
   return (
-    <div onClick={() => onClick(post)} className={s.card}>
+    <div onClick={handleClick} className={s.card}>
       <Image
         className={s.image}
         src={image.url}

@@ -13,6 +13,23 @@
   min-width: 0;
 }
 
+
+
+.backButton {
+  color: var(--light-100);
+  margin-bottom: 23px;
+  span{
+    color: var(--light-100);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 171%;
+  }
+  svg {
+    color: var(--light-100);
+    margin-right: 12px;
+  }
+}
+
 @include mixins.vp-767 {
   .page {
     min-height: calc(100dvh - 62px - 24px - 60px - env(safe-area-inset-bottom));

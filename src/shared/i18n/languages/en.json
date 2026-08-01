@@ -83,5 +83,8 @@
     "title": "Un-Ban user",
     "confirm": "Are you sure want to un-ban {{userName}}?",
     "failed": "Failed to un-ban user"
+  },
+  "profile": {
+    "backToUsersList": "Back to Users List"
   }
 }

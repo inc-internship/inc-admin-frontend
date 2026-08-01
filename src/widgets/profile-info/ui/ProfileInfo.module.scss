@@ -2,13 +2,14 @@
 
 .container {
   display: grid;
-  grid-template-columns: 204px minmax(0, 1fr);
+  grid-template-columns: 60px minmax(0, 1fr);
   grid-template-areas:
     'avatar header'
     'avatar statistics'
     'avatar description';
-  column-gap: 38px;
+  column-gap: 24px;
   margin-bottom: 48px;
+  padding-top: 23px;
 }
 
 .avatar {
@@ -61,13 +62,8 @@
     margin-bottom: 30px;
   }
 
-  .avatar,
-  .statistics {
+  .avatar {
     align-self: center;
-  }
-
-  .statistics {
-    justify-self: center;
   }
 
   .header,
@@ -90,9 +86,5 @@
 @include mixins.vp-479 {
   .description p {
     font-size: var(--font-size-s);
-  }
-
-  .statistics p {
-    line-height: 150%;
   }
 }

@@ -85,6 +85,13 @@
     "failed": "Failed to un-ban user"
   },
   "profile": {
-    "backToUsersList": "Back to Users List"
+    "backToUsersList": "Back to Users List",
+    "payments": {
+      "date": "Date of Payment",
+      "endDate": "End date of subscription",
+      "amount": "Amount, $",
+      "subscriptionType": "Subscription Type",
+      "paymentType": "Payment Type"
+    }
   }
 }

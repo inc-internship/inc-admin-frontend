@@ -11,7 +11,7 @@ import { useHydratePostsCache } from '../model/useHydratePostsCache'
 import { ProfilePageSkeleton } from './ProfilePageSkeleton'
 import {ProfileUploadedPhotos} from "@/views/profile";
 import {ProfileFollowers} from "@/views/profile/ui/ProfileFollowers/ProfileFollowers";
-import {ProfilePayments} from "@/views/profile/ui/ProfilePayments/ProfilePayments";
+import {ProfilePayments} from "@/views/profile/ui/ProfilePayments/ui/ProfilePayments";
 import {ProfileFollowing} from "@/views/profile/ui/ProfileFollowing/ProfileFollowing";
 import {Tabs} from "@/shared/ui/Tabs";
 import { useRouter } from 'next/navigation'
@@ -33,7 +33,7 @@ export const ProfilePage = ({ userId, createdAt, postsData }: Props) => {
   const clientCreatedAt = searchParams.get('createdAt')
   const finalCreatedAt = createdAt ?? clientCreatedAt ?? undefined
 
-  const [activeTab, setActiveTab] = useState('1')
+  const [activeTab, setActiveTab] = useState('2')
 
   const { data, loading, error } = useQuery(GET_PROFILE, {
     variables: { publicId: userId },
@@ -48,12 +48,16 @@ export const ProfilePage = ({ userId, createdAt, postsData }: Props) => {
     {
       content: <ProfileUploadedPhotos
         userId={userId}
-        initialPosts={postsData} />,
+        initialPosts={postsData}
+        skipQuery={false}
+      />,
       title: 'Фотки пользователя',
       value: '1',
     },
     {
-      content: <ProfilePayments />,
+      content: <ProfilePayments
+        userId={userId}
+      />,
       // title: t('profile.profilePageTabsDevices'),
       title: 'Платежи',
       value: '2',

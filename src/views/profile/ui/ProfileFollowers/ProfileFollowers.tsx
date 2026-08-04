@@ -1,9 +1,82 @@
 'use client'
 
-export const ProfileFollowers = () => {
+import { useQuery } from '@apollo/client'
+import { useEffect } from 'react'
+import { useState } from 'react'
+import { GET_USER_FOLLOWERS } from '@/entities/follows'
+import type { FollowUser, FollowsPage } from '@/entities/follows'
+import { DataTable } from '@/shared/ui/Table'
+import { Column } from '@/shared/ui/Table/Table'
+import { Pagination } from '@/shared/ui/Pagination/Pagination'
+import { Avatar } from '@/shared/ui/Avatar'
+import { useI18n } from '@/shared/i18n'
+import s from './ProfileFollowers.module.scss'
+
+type Props = {
+  userId: string
+}
+
+export const ProfileFollowers = ({ userId }: Props) => {
+  const { t } = useI18n()
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(8)
+
+  const { data, loading, error } = useQuery<
+    { userFollowers: FollowsPage },
+    { publicId: string; pagination: { page: number; pageSize: number } }
+  >(GET_USER_FOLLOWERS, {
+    variables: {
+      publicId: userId,
+      pagination: { page, pageSize },
+    },
+    fetchPolicy: 'network-only',
+  })
+
+  const followers = data?.userFollowers?.items ?? []
+  const totalCount = data?.userFollowers?.totalCount ?? 0
+
+  const columns: Column<FollowUser>[] = [
+    {
+      key: 'avatar',
+      title: t('follows.avatar'),
+      render: row => (
+        <Avatar src={row.avatarUrl ?? null} alt={row.username} size={36} />
+      ),
+    },
+    {
+      key: 'username',
+      title: t('follows.username'),
+      render: row => (
+        <a
+          href={`${process.env.NEXT_PUBLIC_API_URL}/profile/${row.userId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {row.username}
+        </a>
+      ),
+    },
+    {
+      key: 'userId',
+      title: t('follows.userId'),
+      render: row => row.userId,
+    },
+  ]
+
   return (
-    <div>
-      Подписчики
+    <div className={s.container}>
+      <DataTable columns={columns} data={followers} loading={loading} error={error?.message} />
+      <Pagination
+        currentPage={page}
+        totalCount={totalCount}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={newSize => {
+          setPageSize(newSize)
+          setPage(1)
+        }}
+        pageSizeOptions={[8, 10, 20, 50]}
+      />
     </div>
   )
 }

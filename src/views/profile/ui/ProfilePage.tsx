@@ -7,7 +7,6 @@ import { GET_PROFILE } from '@/entities/profile/api/profile.api'
 import s from './ProfilePage.module.scss'
 import { useState } from 'react'
 import {  ResponseGetUserPosts } from '@/entities/post/api/post.types'
-import { useHydratePostsCache } from '../model/useHydratePostsCache'
 import { ProfilePageSkeleton } from './ProfilePageSkeleton'
 import {ProfileUploadedPhotos} from "@/views/profile";
 import {ProfileFollowers} from "@/views/profile/ui/ProfileFollowers/ProfileFollowers";
@@ -63,12 +62,12 @@ export const ProfilePage = ({ userId, createdAt, postsData }: Props) => {
       value: '2',
     },
     {
-      content: <ProfileFollowers />,
+      content: <ProfileFollowers userId={userId} />,
       title: 'Подписчики',
       value: '3',
     },
     {
-      content: <ProfileFollowing />,
+      content: <ProfileFollowing userId={userId} />,
       title: 'Подписан',
       value: '4',
     },

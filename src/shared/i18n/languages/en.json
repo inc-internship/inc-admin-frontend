@@ -10,7 +10,9 @@
     "hidePassword": "Hide password",
     "yes": "Yes",
     "no": "No",
-    "noData": "No data"
+    "noData": "No data",
+    "unknown": "Unknown",
+    "dateNotSpecified": "Date not specified"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — go to home"
@@ -83,5 +85,30 @@
     "title": "Un-Ban user",
     "confirm": "Are you sure want to un-ban {{userName}}?",
     "failed": "Failed to un-ban user"
+  },
+  "profile": {
+    "backToUsersList": "Back to Users List",
+    "userIdLabel": "User ID",
+    "creationDateLabel": "Profile Creation Date",
+    "tabsTitles": {
+      "uploadedPhotos": "Uploaded Photos",
+      "Payments": "Paymemts",
+      "Followers": "Followers",
+      "Following": "Following"
+    },
+    "payments": {
+      "date": "Date of Payment",
+      "endDate": "End date of subscription",
+      "amount": "Amount, $",
+      "subscriptionType": "Subscription Type",
+      "paymentType": "Payment Type"
+    }
+  },
+  "follows": {
+    "avatar": "Avatar",
+    "username": "Username",
+    "userId": "User ID",
+    "profileLink": "Profile Link",
+    "openProfile": "Open profile"
   }
 }

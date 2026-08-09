@@ -1,0 +1,289 @@
+@use '@/shared/styles/mixins.scss' as mixins;
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: calc(100dvh - 62px - 36px);
+}
+
+.container {
+  width: min(972px, 100%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  grid-template-areas:
+    'avatar profile-top'
+    'avatar statistics'
+    'avatar description';
+  column-gap: 38px;
+  margin-bottom: 48px;
+}
+
+.avatar {
+  grid-area: avatar;
+  width: 204px;
+  height: 204px;
+  line-height: 0;
+}
+
+.avatarSkeleton {
+  display: block;
+  width: 204px;
+  height: 204px;
+  line-height: 1;
+}
+
+.top {
+  grid-area: profile-top;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.title {
+  width: 164px;
+  height: 36px;
+  line-height: 0;
+}
+
+.titleSkeleton,
+.buttonSkeleton,
+.statNumberSkeleton,
+.statLabelSkeleton,
+.descriptionLine {
+  display: block;
+  line-height: 1;
+}
+
+.button {
+  width: 196px;
+  height: 36px;
+  line-height: 0;
+}
+
+.statistics {
+  grid-area: statistics;
+  display: flex;
+  justify-content: flex-start;
+  gap: 88px;
+  margin-bottom: 23px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statNumber {
+  height: 24px;
+  line-height: 0;
+}
+
+.statLabel {
+  height: 24px;
+  line-height: 0;
+}
+
+.statNumberFollowing {
+  width: 42px;
+}
+
+.statNumberFollowers {
+  width: 44px;
+}
+
+.statNumberPublications {
+  width: 48px;
+}
+
+.statLabelFollowing {
+  width: 68px;
+}
+
+.statLabelFollowers {
+  width: 88px;
+}
+
+.statLabelPublications {
+  width: 76px;
+}
+
+.description {
+  grid-area: description;
+  width: 100%;
+  max-width: 100%;
+}
+
+.descriptionLineWrap {
+  height: 16px;
+  line-height: 0;
+}
+
+.descriptionLineWrap + .descriptionLineWrap {
+  margin-top: 8px;
+}
+
+.descriptionLineFirst {
+  width: 100%;
+}
+
+.descriptionLineSecond {
+  width: 100%;
+}
+
+.descriptionLineThird {
+  width: 77%;
+}
+
+@include mixins.vp-900 {
+  .header {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .avatar,
+  .avatarSkeleton {
+    width: 180px;
+    height: 180px;
+  }
+
+  .top {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .statistics {
+    gap: 35px;
+  }
+}
+
+@include mixins.vp-767 {
+  .page {
+    min-height: calc(100dvh - 62px - 24px - 60px - env(safe-area-inset-bottom));
+  }
+
+  .header {
+    grid-template-columns: 204px minmax(0, 1fr);
+    grid-template-areas:
+      'avatar profile-top'
+      'avatar statistics'
+      'description description';
+    column-gap: 32px;
+    row-gap: 10px;
+  }
+
+  .top {
+    margin-bottom: 0;
+  }
+
+  .button {
+    display: none;
+  }
+
+  .statistics {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 28px;
+    row-gap: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    gap: 0;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+}
+
+@include mixins.vp-580 {
+  .container {
+    width: 100%;
+  }
+
+  .header {
+    grid-template-columns: clamp(72px, 20vw, 96px) minmax(0, 1fr);
+    grid-template-areas:
+      'avatar statistics'
+      'profile-top profile-top'
+      'description description';
+    column-gap: clamp(16px, 5vw, 24px);
+    row-gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .avatar,
+  .avatarSkeleton {
+    width: clamp(72px, 20vw, 96px);
+    height: clamp(72px, 20vw, 96px);
+  }
+
+  .top {
+    justify-content: flex-start;
+  }
+
+  .title {
+    width: 138px;
+    height: 36px;
+  }
+
+  .statistics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(12px, 4vw, 20px);
+    justify-content: stretch;
+  }
+
+  .stat {
+    align-items: center;
+  }
+
+  .statNumber {
+    height: 24px;
+  }
+
+  .statLabel {
+    height: 24px;
+  }
+
+  .statNumberFollowing,
+  .statNumberFollowers,
+  .statNumberPublications {
+    width: 32px;
+  }
+
+  .statLabelFollowing {
+    width: 48px;
+  }
+
+  .statLabelFollowers {
+    width: 58px;
+  }
+
+  .statLabelPublications {
+    width: 62px;
+  }
+
+  .descriptionLineWrap {
+    height: 16px;
+  }
+
+  .descriptionLineFirst {
+    width: 100%;
+  }
+
+  .descriptionLineSecond {
+    width: 96%;
+  }
+
+  .descriptionLineThird {
+    width: 88%;
+  }
+}

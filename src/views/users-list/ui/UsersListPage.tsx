@@ -31,10 +31,12 @@ import clsx from 'clsx'
 import { toast } from 'react-toastify'
 import { BanUserModal } from '@/views/users-list/BanUserModal'
 import { UnbanUserModal } from '@/views/users-list/UnbanUserModal'
+import { useRouter } from 'next/navigation'
 
 
 export const UsersListPage = () => {
   const { t, locale } = useI18n()
+  const router = useRouter()
   const blockedFilterOptions = getBlockedFilterOptions(t)
 
   const [page, setPage] = useState(1)
@@ -238,7 +240,9 @@ export const UsersListPage = () => {
       {
         key: 'more-information',
         label: t('usersTableActionsMenu.moreInformation'),
-        onClick: () => {},
+        onClick: () => {
+          router.push(`${locale}/profile/${user.id}`)
+        },
         icon: <HorizontalDots />,
       },
     ],

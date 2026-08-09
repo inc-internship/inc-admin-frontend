@@ -12,14 +12,32 @@
   }
 }
 
+@mixin vp-900 {
+  @media (max-width: variables.$vp-900 - 0.02px) {
+    @content;
+  }
+}
+
 @mixin vp-767 {
   @include down(variables.$vp-768) {
     @content;
   }
 }
 
+@mixin vp-580 {
+  @media (max-width: variables.$vp-580 - 0.02px) {
+    @content;
+  }
+}
+
 @mixin vp-479 {
   @include down(variables.$vp-480) {
+    @content;
+  }
+}
+
+@mixin vp-375 {
+  @include down(variables.$vp-375) {
     @content;
   }
 }

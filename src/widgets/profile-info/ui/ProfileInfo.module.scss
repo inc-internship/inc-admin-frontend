@@ -1,0 +1,90 @@
+@use '@/shared/styles/mixins.scss' as mixins;
+
+.container {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-areas:
+    'avatar header'
+    'avatar statistics'
+    'avatar description';
+  column-gap: 24px;
+  margin-bottom: 48px;
+  padding-top: 23px;
+}
+
+.avatar {
+  grid-area: avatar;
+}
+
+.header {
+  grid-area: header;
+  min-width: 0;
+}
+
+.statistics {
+  grid-area: statistics;
+}
+
+.description {
+  grid-area: description;
+  min-width: 0;
+}
+
+.photo {
+  flex-shrink: 0;
+  width: 204px;
+  height: 204px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@include mixins.vp-900 {
+  .container {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .avatar {
+    width: 180px !important;
+    height: 180px !important;
+  }
+}
+
+@include mixins.vp-580 {
+  .container {
+    grid-template-columns: clamp(72px, 20vw, 96px) minmax(0, 1fr);
+    grid-template-areas:
+      'avatar statistics'
+      'header header'
+      'description description';
+    column-gap: clamp(16px, 5vw, 24px);
+    row-gap: 12px;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .avatar {
+    align-self: center;
+  }
+
+  .header,
+  .description {
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .avatar {
+    width: clamp(72px, 20vw, 96px) !important;
+    height: clamp(72px, 20vw, 96px) !important;
+  }
+}
+
+@include mixins.vp-479 {
+  .description p {
+    font-size: var(--font-size-s);
+  }
+}

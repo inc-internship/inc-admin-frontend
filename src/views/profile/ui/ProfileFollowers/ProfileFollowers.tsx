@@ -1,7 +1,6 @@
 'use client'
 
 import { useQuery } from '@apollo/client'
-import { useEffect } from 'react'
 import { useState } from 'react'
 import { GET_USER_FOLLOWERS } from '@/entities/follows'
 import type { FollowUser, FollowsPage } from '@/entities/follows'
@@ -14,10 +13,11 @@ import s from './ProfileFollowers.module.scss'
 
 type Props = {
   userId: string
+  mainBaseUrl: string
 }
 
-export const ProfileFollowers = ({ userId }: Props) => {
-  const { t } = useI18n()
+export const ProfileFollowers = ({ userId, mainBaseUrl }: Props) => {
+  const { t, locale } = useI18n()
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(8)
 
@@ -44,17 +44,22 @@ export const ProfileFollowers = ({ userId }: Props) => {
       ),
     },
     {
-      key: 'username',
-      title: t('follows.username'),
+      key: 'profileLink',
+      title: t('follows.profileLink'),
       render: row => (
         <a
-          href={`${process.env.NEXT_PUBLIC_API_URL}/profile/${row.userId}`}
+          href={`${mainBaseUrl}/${locale}/profile/${row.username}`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {row.username}
+          {t('follows.openProfile')}
         </a>
       ),
+    },
+    {
+      key: 'username',
+      title: t('follows.username'),
+      render: row => row.username
     },
     {
       key: 'userId',

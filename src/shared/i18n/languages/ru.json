@@ -10,7 +10,9 @@
     "hidePassword": "Скрыть пароль",
     "yes": "Да",
     "no": "Нет",
-    "noData": "Нет данных"
+    "noData": "Нет данных",
+    "unknown": "Неизвестно",
+    "dateNotSpecified": "Дата не указана"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — на главную"
@@ -86,6 +88,14 @@
   },
   "profile": {
     "backToUsersList": "Назад к списку пользователей",
+    "userIdLabel": "ID пользователя",
+    "creationDateLabel": "Дата создания профиля",
+    "tabsTitles": {
+      "uploadedPhotos": "Загруженные фото",
+      "Payments": "Платежи",
+      "Followers": "Подписчики",
+      "Following": "Подписан"
+    },
     "payments": {
       "date": "Дата платежа",
       "endDate": "Дата окончания подписки",
@@ -93,5 +103,12 @@
       "subscriptionType": "Тип подписки",
       "paymentType": "Тип платежа"
     }
+  },
+  "follows": {
+    "avatar": "Аватар",
+    "username": "Имя пользователя",
+    "userId": "ID пользователя",
+    "profileLink": "Ссылка на профиль",
+    "openProfile": "Открыть профиль"
   }
 }

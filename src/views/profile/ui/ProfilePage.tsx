@@ -2,7 +2,6 @@
 
 import { ProfileInfo } from '@/widgets/profile-info'
 import { useQuery } from '@apollo/client'
-import { useSearchParams } from 'next/navigation'
 import { GET_PROFILE } from '@/entities/profile/api/profile.api'
 import s from './ProfilePage.module.scss'
 import { useState } from 'react'
@@ -20,17 +19,11 @@ import {ArrowBackIcon} from "@/shared/ui/icons";
 
 type Props = {
   userId: string
-  createdAt?: string
-  postsData: ResponseGetUserPosts
 }
 
-export const ProfilePage = ({ userId, createdAt, postsData }: Props) => {
+export const ProfilePage = ({ userId }: Props) => {
   const { t, locale } = useI18n()
   const router = useRouter()
-//------------------------
-  const searchParams = useSearchParams()
-  const clientCreatedAt = searchParams.get('createdAt')
-  const finalCreatedAt = createdAt ?? clientCreatedAt ?? undefined
 
   const [activeTab, setActiveTab] = useState('2')
 
@@ -43,32 +36,35 @@ export const ProfilePage = ({ userId, createdAt, postsData }: Props) => {
   if (loading) return <ProfilePageSkeleton />
   if (error || !profile) return <div>Ошибка загрузки профиля</div>
 
+  const createdAt = profile.createdAt
+
+  const MAIN_BASE_URL = process.env.NEXT_PUBLIC_API_URL || ''
+
   const tabs = [
     {
       content: <ProfileUploadedPhotos
         userId={userId}
-        initialPosts={postsData}
+        initialPosts={{ items: [], nextCursor: null, hasNextPage: false }}
         skipQuery={false}
       />,
-      title: 'Фотки пользователя',
+      title: t('profile.tabsTitles.uploadedPhotos'),
       value: '1',
     },
     {
       content: <ProfilePayments
         userId={userId}
       />,
-      // title: t('profile.profilePageTabsDevices'),
-      title: 'Платежи',
+      title: t('profile.tabsTitles.Payments'),
       value: '2',
     },
     {
-      content: <ProfileFollowers userId={userId} />,
-      title: 'Подписчики',
+      content: <ProfileFollowers userId={userId} mainBaseUrl={MAIN_BASE_URL} />,
+      title: t('profile.tabsTitles.Followers'),
       value: '3',
     },
     {
-      content: <ProfileFollowing userId={userId} />,
-      title: 'Подписан',
+      content: <ProfileFollowing userId={userId} mainBaseUrl={MAIN_BASE_URL} />,
+      title: t('profile.tabsTitles.Following'),
       value: '4',
     },
   ]

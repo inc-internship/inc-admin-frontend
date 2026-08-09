@@ -20,7 +20,3 @@ export const postApi = baseApi.injectEndpoints({
     }),
   }),
 })
-
-export const {
-  useGetUserPostsInfiniteQuery,
-} = postApi

@@ -13,10 +13,11 @@ import s from './ProfileFollowing.module.scss'
 
 type Props = {
   userId: string
+  mainBaseUrl: string
 }
 
-export const ProfileFollowing = ({ userId }: Props) => {
-  const { t } = useI18n()
+export const ProfileFollowing = ({ userId, mainBaseUrl }: Props) => {
+  const { t, locale } = useI18n()
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(8)
 
@@ -43,17 +44,22 @@ export const ProfileFollowing = ({ userId }: Props) => {
       ),
     },
     {
-      key: 'username',
-      title: t('follows.username'),
+      key: 'profileLink',
+      title: t('follows.profileLink'),
       render: row => (
         <a
-          href={`${process.env.NEXT_PUBLIC_API_URL}/profile/${row.userId}`}
+          href={`${mainBaseUrl}/${locale}/profile/${row.username}`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {row.username}
+          {t('follows.openProfile')}
         </a>
       ),
+    },
+    {
+      key: 'username',
+      title: t('follows.username'),
+      render: row => row.username
     },
     {
       key: 'userId',

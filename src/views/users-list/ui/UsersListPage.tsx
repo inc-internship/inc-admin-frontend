@@ -241,7 +241,7 @@ export const UsersListPage = () => {
         key: 'more-information',
         label: t('usersTableActionsMenu.moreInformation'),
         onClick: () => {
-          router.push(`${locale}/profile/${user.id}?createdAt=${user.createdAt}`)
+          router.push(`${locale}/profile/${user.id}`)
         },
         icon: <HorizontalDots />,
       },

@@ -1,0 +1,98 @@
+.root {
+  position: absolute;
+  display: inline-flex;
+  right: 8px;
+  top: 8px;
+}
+
+.staticRoot {
+  position: static;
+  right: auto;
+  top: auto;
+}
+
+.rootOpen {
+  z-index: 30;
+}
+
+.trigger.trigger {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--light-100);
+}
+
+.trigger.trigger:hover {
+  color: var(--accent-500);
+}
+
+.menu {
+  --menu-inline-padding: 10px;
+  --menu-icon-slot: 24px;
+  --menu-column-gap: 10px;
+
+  /* Portaled to body — escapes table overflow */
+  position: fixed;
+  width: max-content;
+  max-width: min(220px, calc(100vw - 32px));
+  z-index: 1000;
+  padding: 6px 0;
+  border: 1px solid var(--dark-100);
+  border-radius: 2px;
+  background: var(--dark-500);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+}
+
+.item {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--menu-icon-slot) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--menu-column-gap);
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--light-100);
+  text-align: left;
+  font: inherit;
+  padding: 6px var(--menu-inline-padding);
+  cursor: pointer;
+}
+
+.item:hover:not(:disabled) {
+  background: var(--dark-300);
+}
+
+.item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon {
+  width: var(--menu-icon-slot);
+  min-width: var(--menu-icon-slot);
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.label {
+  display: block;
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: var(--line-height-s);
+  font-size: var(--font-size-s);
+  align-self: center;
+}
+
+.actionsMenu {
+}

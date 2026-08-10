@@ -7,7 +7,10 @@
     "selectPlaceholder": "Select-box",
     "flagAlt": "flag {{label}}",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "yes": "Yes",
+    "no": "No",
+    "noData": "No data"
   },
   "header": {
     "logoLabel": "Inctagram Super Admin — go to home"
@@ -26,5 +29,70 @@
     "emailPlaceholder": "Epam@epam.com",
     "password": "Password",
     "submit": "Sign In"
+  },
+  "usersTable": {
+    "userId": "user ID",
+    "profileLink": "Profile link",
+    "userName": "Username",
+    "userActions": "User Actions",
+    "dateAdded": "Date added",
+    "sortByName": "Sort by name",
+    "fetchFailed": "Fetch failed",
+    "sortByNameAsc": "Sort by name (ascending)",
+    "sortByNameDesc": "Sort by name (descending)",
+    "sortByDate": "Sort by date",
+    "sortByDateAsc": "Sort by date (ascending)",
+    "sortByDateDesc": "Sort by date (descending)",
+    "pagination": {
+      "show": "Show",
+      "onPage": "on page"
+    }
+  },
+  "postsList": {
+    "searchPlaceholder": "Search by username",
+    "fetchFailed": "Failed to load posts",
+    "empty": "No posts found",
+    "showMore": "Show more",
+    "hide": "Hide",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {{number}}",
+    "banAuthor": "Ban the author of this post"
+  },
+  "blockedFilter": {
+    "notSelected": "Not selected",
+    "blocked": "Blocked",
+    "notBlocked": "Not Blocked",
+    "all": "All"
+  },
+  "usersTableActionsMenu": {
+    "deleteUser": "Delete user",
+    "blockUser": "Ban in the system",
+    "unblockUser": "Un-ban user",
+    "moreInformation": "More information",
+    "blockedUser": "Blocked user"
+  },
+  "userDeleteModal": {
+    "title": "Delete user",
+    "confirm": "Are you sure you want to delete user {{userName}}?",
+    "failed": "Failed to delete user"
+  },
+  "userBanModal": {
+    "title": "Ban user",
+    "confirm": "Are you sure to ban this user, {{userName}}?",
+    "reasonLabel": "Reason for ban",
+    "reasonPlaceholder": "Select reason",
+    "customReasonLabel": "Custom reason",
+    "failed": "Failed to ban user",
+    "reasons": {
+      "badBehavior": "Bad behavior",
+      "advertisingPlacement": "Advertising placement",
+      "anotherReason": "Another reason"
+    }
+  },
+  "userUnbanModal": {
+    "title": "Un-Ban user",
+    "confirm": "Are you sure want to un-ban {{userName}}?",
+    "failed": "Failed to un-ban user"
   }
 }

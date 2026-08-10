@@ -1,0 +1,29 @@
+.container {
+  padding-bottom: 48px;
+}
+
+.inputWrapper {
+  max-width: 644px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px 12px;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.error {
+  color: var(--danger-300);
+}
+
+.empty {
+  color: var(--light-900);
+}

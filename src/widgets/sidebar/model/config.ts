@@ -33,6 +33,5 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     href: ROUTES.posts,
     icon: 'imageOutline',
     activeIcon: 'image',
-    disabled: true,
   },
 ]

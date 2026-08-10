@@ -1,0 +1,114 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.imageBox {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  background-color: var(--dark-500);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  background-color: var(--dark-300);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--light-100);
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.arrowPrev {
+  left: 6px;
+}
+
+.arrowNext {
+  right: 6px;
+
+  svg {
+    transform: rotate(180deg);
+  }
+}
+
+.dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: var(--light-900);
+}
+
+.dotActive {
+  background-color: var(--accent-500);
+}
+
+.banButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--light-100);
+  background-color: rgb(0 0 0 / 40%);
+  border-radius: 2px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date {
+  color: var(--light-900);
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.showMore {
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--accent-500);
+  font: inherit;
+}

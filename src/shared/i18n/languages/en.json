@@ -48,6 +48,17 @@
       "onPage": "on page"
     }
   },
+  "postsList": {
+    "searchPlaceholder": "Search by username",
+    "fetchFailed": "Failed to load posts",
+    "empty": "No posts found",
+    "showMore": "Show more",
+    "hide": "Hide",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {{number}}",
+    "banAuthor": "Ban the author of this post"
+  },
   "blockedFilter": {
     "notSelected": "Not selected",
     "blocked": "Blocked",

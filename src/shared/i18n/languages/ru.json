@@ -48,6 +48,17 @@
       "onPage": "на странице"
     }
   },
+  "postsList": {
+    "searchPlaceholder": "Поиск по имени пользователя",
+    "fetchFailed": "Не удалось загрузить посты",
+    "empty": "Посты не найдены",
+    "showMore": "Показать больше",
+    "hide": "Свернуть",
+    "previousImage": "Предыдущее изображение",
+    "nextImage": "Следующее изображение",
+    "goToImage": "Перейти к изображению {{number}}",
+    "banAuthor": "Забанить автора поста"
+  },
   "blockedFilter": {
     "notSelected": "Не выбрано",
     "blocked": "Заблокировано",
